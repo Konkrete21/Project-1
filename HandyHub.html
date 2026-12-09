@@ -1,0 +1,1482 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="HandyHub connects customers with trusted local pros for plumbing, electrical, cleaning and more. Agree a price in the app and pay by M-Pesa or cash.">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>HandyHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: work-order paper. Job-ticket cards, stamped status chips, a live itemized receipt as the hero. */
+:root{
+  --paper:#EDF1EF; --sheet:#FFFFFF; --ink:#11201C; --muted:#4E5F5A; --line:#CBD5D1;
+  --brand:#0D5C49; --brand-ink:#FFFFFF; --hivis:#F2C230; --hivis-ink:#1D1A0B; --soft:#DDE8E3;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0E1614; --sheet:#16211E; --ink:#E7EEEB; --muted:#9DB0AA; --line:#2B3B37;
+  --brand:#3FB592; --brand-ink:#06140F; --hivis:#F2C230; --hivis-ink:#1D1A0B; --soft:#1C2C28; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0E1614; --sheet:#16211E; --ink:#E7EEEB; --muted:#9DB0AA; --line:#2B3B37;
+  --brand:#3FB592; --brand-ink:#06140F; --hivis:#F2C230; --hivis-ink:#1D1A0B; --soft:#1C2C28; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;line-height:.95;letter-spacing:.005em;margin:0;text-wrap:balance}
+h1{font-size:clamp(3rem,8vw,5.6rem);font-weight:900}
+h2{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800}
+h3{font-size:1.6rem;font-weight:800}
+p{margin:0}
+.lede{font-size:1.15rem;color:var(--muted);max-width:56ch}
+.eyebrow{font:500 .75rem/1 var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--brand)}
+.mark{background:linear-gradient(transparent 58%,var(--hivis) 58%,var(--hivis) 92%,transparent 92%);padding:0 .05em}
+section{padding-block:clamp(56px,9vw,104px)}
+.sec-head{display:grid;gap:14px;margin-bottom:40px;max-width:60ch}
+:focus-visible{outline:3px solid var(--hivis);outline-offset:2px;border-radius:4px}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 1.6rem/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.logo svg{flex:none}
+.nav-links{display:flex;gap:26px;align-items:center;font-weight:500;font-size:.95rem}
+.nav-links a{text-decoration:none;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+@media (max-width:820px){.nav-links a:not(.btn){display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 22px;font:600 .95rem/1 var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--brand);color:var(--brand-ink)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-hivis{background:var(--hivis);color:var(--hivis-ink)}
+.nav .btn{padding:10px 18px}
+
+/* hero */
+.hero{padding-block:clamp(40px,7vw,80px) clamp(56px,8vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,64px);align-items:center}
+.hero-copy{display:grid;gap:24px;min-width:0}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.9rem;color:var(--muted)}
+.trust span::before{content:"✓ ";color:var(--brand);font-weight:700}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+
+/* receipt */
+.ticket{background:var(--sheet);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -22px rgba(10,30,25,.35);position:relative;min-width:0}
+.ticket-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px dashed var(--line)}
+.ticket-head .id{font:500 .78rem var(--mono);color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:6px;font:700 .7rem/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;padding:6px 10px;border-radius:999px;border:1.5px solid currentColor}
+.chip.neg{color:#B7791F}
+.chip.ok{color:var(--brand)}
+.ticket-body{padding:20px;display:grid;gap:18px}
+.field{display:grid;gap:8px}
+.field label,.lbl{font:600 .78rem var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+select,input[type=number]{font:500 1rem var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+input[type=range]{width:100%;accent-color:var(--brand)}
+.price-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.price-row output{font:700 1.4rem var(--mono)}
+.toggle{display:flex;align-items:center;gap:10px;font-size:.92rem;cursor:pointer}
+.toggle input{width:18px;height:18px;accent-color:var(--brand)}
+.lines{font-family:var(--mono);font-variant-numeric:tabular-nums;display:grid;gap:10px;padding-top:4px}
+.lines div{display:flex;justify-content:space-between;gap:12px}
+.lines .sub{font-size:.82rem;color:var(--muted);padding-left:14px}
+.lines .total{border-top:2px solid var(--ink);padding-top:12px;font-weight:700;font-size:1.2rem}
+.ticket-foot{padding:14px 20px;border-top:1px dashed var(--line);font-size:.82rem;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.stamp{position:absolute;top:-14px;right:18px;transform:rotate(4deg);background:var(--hivis);color:var(--hivis-ink);font:800 .9rem/1 var(--display);text-transform:uppercase;letter-spacing:.06em;padding:8px 12px;border-radius:4px}
+
+/* trades ribbon */
+.ribbon{background:var(--ink);color:var(--paper);overflow:hidden;padding-block:16px}
+.ribbon-track{display:flex;gap:40px;white-space:nowrap;font:800 1.5rem/1 var(--display);text-transform:uppercase;letter-spacing:.04em;animation:slide 40s linear infinite;width:max-content}
+.ribbon-track span{display:inline-flex;align-items:center;gap:40px}
+.ribbon-track span::after{content:"";width:8px;height:8px;background:var(--hivis);border-radius:50%}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* lifecycle */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s;border:1px solid var(--line);border-radius:var(--r);background:var(--sheet);overflow:hidden}
+.step{padding:22px 20px;border-right:1px solid var(--line);display:grid;gap:10px;align-content:start;position:relative}
+.step:last-child{border-right:0}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font:700 .8rem var(--mono);color:var(--muted)}
+.step strong{font:800 1.35rem/1 var(--display);text-transform:uppercase}
+.step p{font-size:.92rem;color:var(--muted)}
+.step.done{background:var(--soft)}
+.flow-note{margin-top:16px;font-size:.92rem;color:var(--muted);max-width:70ch}
+@media (max-width:860px){.flow{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}}
+
+/* roles */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tab{font:600 .95rem var(--body);padding:10px 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.role{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.role-intro{display:grid;gap:16px;min-width:0}
+.role-intro .who{font:900 clamp(2.6rem,6vw,4rem)/.9 var(--display);text-transform:uppercase}
+.role ul{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.role li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);min-width:0}
+.role li svg{margin-top:3px;color:var(--brand)}
+.role li b{display:block;font-weight:600}
+.role li span{color:var(--muted);font-size:.94rem}
+@media (max-width:820px){.role{grid-template-columns:1fr}}
+
+/* pricing */
+.band{background:var(--sheet);border-block:1px solid var(--line)}
+.pricing{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.pricing > *{min-width:0}
+.split{display:grid;gap:14px}
+.bar{display:flex;height:56px;border-radius:8px;overflow:hidden;font:700 .8rem var(--mono)}
+.bar div{display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden}
+.bar .w{flex:100;background:var(--brand);color:var(--brand-ink)}
+.bar .h{flex:5;background:var(--ink);color:var(--paper)}
+.bar .a{flex:3;background:var(--hivis);color:var(--hivis-ink)}
+.legend{display:grid;gap:10px;font-size:.94rem}
+.legend div{display:grid;grid-template-columns:14px 1fr;gap:10px;align-items:start}
+.legend i{width:14px;height:14px;border-radius:3px;margin-top:5px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font:600 .74rem var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);background:var(--paper)}
+td.num{font-family:var(--mono);text-align:right}
+th.num{text-align:right}
+tr:last-child td{border-bottom:0}
+.fine{font-size:.82rem;color:var(--muted);margin-top:10px}
+@media (max-width:860px){.pricing{grid-template-columns:1fr}}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:grid;gap:12px;align-content:start;min-width:0}
+.card .ic{width:44px;height:44px;border-radius:10px;background:var(--soft);display:grid;place-items:center;color:var(--brand)}
+.card p{color:var(--muted);font-size:.95rem}
+.card code{font:500 .8rem var(--mono);background:var(--paper);padding:2px 6px;border-radius:4px;color:var(--ink)}
+@media (max-width:960px){.feat{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.feat{grid-template-columns:1fr}}
+
+/* agent */
+.agent{background:var(--ink);color:var(--paper)}
+.agent .eyebrow{color:var(--hivis)}
+.agent .lede{color:color-mix(in srgb,var(--paper) 72%,transparent)}
+.agent-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.agent-grid > *{min-width:0}
+.agent-list{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.agent-list li{display:flex;gap:12px;align-items:flex-start}
+.agent-list li::before{content:"";flex:none;width:10px;height:10px;margin-top:8px;background:var(--hivis);transform:rotate(45deg)}
+.phone{background:var(--sheet);color:var(--ink);border-radius:28px;padding:18px;max-width:420px;margin-left:auto;border:6px solid color-mix(in srgb,var(--paper) 18%,var(--ink))}
+.phone-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.phone-top b{font:800 1.3rem var(--display);text-transform:uppercase}
+.shift{font:700 .7rem var(--mono);text-transform:uppercase;letter-spacing:.08em;background:var(--soft);color:var(--brand);padding:6px 10px;border-radius:999px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--paper);border-radius:12px;padding:14px;display:grid;gap:4px}
+.kpi small{font:500 .7rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.kpi strong{font:700 1.35rem var(--mono);font-variant-numeric:tabular-nums}
+.spark{margin-top:12px;background:var(--paper);border-radius:12px;padding:14px}
+.spark svg{width:100%;height:70px;display:block}
+.sample{font:500 .7rem var(--mono);color:var(--muted);text-align:center;margin-top:10px}
+@media (max-width:860px){.agent-grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+/* chat */
+.chat-demo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.chat-demo > *{min-width:0}
+.thread{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:10px}
+.msg{max-width:82%;padding:10px 14px;border-radius:14px;font-size:.94rem}
+.msg small{display:block;font:500 .68rem var(--mono);color:var(--muted);margin-bottom:2px;text-transform:uppercase;letter-spacing:.06em}
+.msg.in{background:var(--paper);border-bottom-left-radius:4px}
+.msg.out{background:var(--brand);color:var(--brand-ink);margin-left:auto;border-bottom-right-radius:4px}
+.msg.out small{color:inherit;opacity:.75}
+.msg.offer{background:transparent;border:1.5px dashed var(--brand);max-width:100%}
+.msg.offer b{font-family:var(--mono)}
+.sys{text-align:center;font:500 .72rem var(--mono);color:var(--muted);padding:4px}
+@media (max-width:820px){.chat-demo{grid-template-columns:1fr}}
+
+/* faq */
+.faq{display:grid;gap:0;border-top:1px solid var(--line);max-width:820px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:600;font-size:1.05rem;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 1.5rem/1 var(--mono);color:var(--brand);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 20px;color:var(--muted);max-width:68ch}
+
+/* cta */
+.cta{background:var(--brand);color:var(--brand-ink);border-radius:20px;padding:clamp(32px,6vw,64px);display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center}
+.cta > *{min-width:0}
+.cta .lede{color:inherit;opacity:.85}
+.cta-actions{display:grid;gap:12px;justify-items:start}
+.cta .btn-ghost{border-color:currentColor;color:inherit}
+.code-box{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:500 .9rem var(--mono)}
+.code-box span{background:color-mix(in srgb,var(--brand-ink) 14%,transparent);padding:8px 12px;border-radius:8px;letter-spacing:.12em}
+@media (max-width:820px){.cta{grid-template-columns:1fr}}
+
+footer{padding-block:40px;border-top:1px solid var(--line);margin-top:clamp(56px,9vw,104px)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center;font-size:.9rem;color:var(--muted)}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+/* App (signed-in) layer: same tokens as the site, plus semantic status colours */
+:root{--ok:#1F7A4D;--warn:#A86412;--bad:#B3261E;--info:#1D5FA8;--shade:rgba(10,30,25,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ok:#5CCB93;--warn:#E8A94A;--bad:#F2867E;--info:#7DB3F0;--shade:rgba(255,255,255,.04)}}
+:root[data-theme="dark"]{--ok:#5CCB93;--warn:#E8A94A;--bad:#F2867E;--info:#7DB3F0;--shade:rgba(255,255,255,.04)}
+
+#app{min-height:100vh;background:var(--paper)}
+.app-bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--sheet);border-bottom:1px solid var(--line)}
+.app-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.app-bar .logo{font-size:1.35rem}
+.who{display:flex;align-items:center;gap:10px;font-size:.92rem;min-width:0}
+.who .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:22ch}
+.role-chip{font:700 .66rem/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;padding:6px 9px;border-radius:999px;background:var(--soft);color:var(--brand);white-space:nowrap}
+.btn-sm{padding:8px 14px;font-size:.85rem}
+.btn-quiet{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-danger{background:transparent;color:var(--bad);border-color:currentColor}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+@media (max-width:560px){.who .nm{display:none}}
+
+.app-main{padding-block:28px 72px;display:grid;gap:22px;align-content:start}
+.demo-note{font-size:.85rem;color:var(--muted);background:var(--shade);border:1px dashed var(--line);border-radius:10px;padding:10px 14px}
+.dash-head,.job-head{padding-block:0}
+.dash-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.dash-head h2{font-size:clamp(2rem,5vw,2.8rem)}
+.dash-head > div{display:grid;gap:8px}
+.panel{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,22px);display:grid;gap:16px;min-width:0}
+.panel > h3{font-size:1.45rem}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:880px){.cols{grid-template-columns:1fr}}
+.stack{display:grid;gap:22px;min-width:0}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:4px}
+.stat small{font:600 .68rem var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.stat strong{font:700 1.4rem var(--mono);font-variant-numeric:tabular-nums}
+@media (max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.form{display:grid;gap:14px}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.form .row{grid-template-columns:1fr}}
+.form label{font:600 .74rem var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--muted);display:grid;gap:6px}
+.form input:not([type=radio]):not([type=checkbox]),.form textarea,.form select{font:500 1rem var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;text-transform:none;letter-spacing:0}
+.form textarea{min-height:84px;resize:vertical}
+.form input:focus,.form textarea:focus,.form select:focus{outline:2px solid var(--brand);outline-offset:1px}
+.hint{font:400 .82rem var(--body);color:var(--muted);text-transform:none;letter-spacing:0}
+.err{font-size:.88rem;color:var(--bad)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:grid;gap:2px;padding:10px;border:1.5px solid var(--line);border-radius:10px;text-transform:none;letter-spacing:0;font:600 .92rem var(--body);color:var(--ink)}
+.seg span em{font:400 .76rem var(--body);color:var(--muted);font-style:normal}
+.seg input:checked + span{border-color:var(--brand);background:var(--soft)}
+.seg input:focus-visible + span{outline:3px solid var(--hivis);outline-offset:2px}
+@media (max-width:420px){.seg{grid-template-columns:1fr}}
+.preview{font:500 .86rem var(--mono);font-variant-numeric:tabular-nums;color:var(--muted);background:var(--shade);border-radius:8px;padding:10px 12px;display:grid;gap:4px}
+.preview b{color:var(--ink)}
+
+.job-list{display:grid;gap:10px}
+.job-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--sheet);text-align:left;width:100%;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s}
+.job-row:hover{border-color:var(--brand)}
+.job-row .t{font-weight:600;overflow-wrap:anywhere}
+.job-row .m{font-size:.84rem;color:var(--muted);grid-column:1}
+.job-row .r{display:grid;justify-items:end;gap:6px;grid-row:1 / span 2;grid-column:2}
+.job-row .amt{font:700 .95rem var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.empty{color:var(--muted);font-size:.94rem;padding:18px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+
+.st{display:inline-flex;align-items:center;gap:6px;font:700 .66rem/1 var(--mono);text-transform:uppercase;letter-spacing:.09em;padding:5px 9px;border-radius:999px;border:1.5px solid currentColor;white-space:nowrap}
+.st-open{color:var(--muted)}
+.st-negotiating{color:var(--warn)}
+.st-accepted,.st-in_progress{color:var(--info)}
+.st-completed{color:var(--ok)}
+.st-cancelled{color:var(--bad)}
+.tag{font:600 .7rem var(--mono);color:var(--brand);background:var(--soft);padding:3px 8px;border-radius:6px;white-space:nowrap}
+
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.92rem;color:var(--muted);background:none;border:0;cursor:pointer;padding:0;justify-self:start}
+.back:hover{color:var(--ink)}
+.job-head{display:grid;gap:10px}
+.job-head h2{font-size:clamp(1.9rem,5vw,2.6rem)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.9rem;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+.desc{max-width:65ch}
+.lines{font-family:var(--mono);font-variant-numeric:tabular-nums;display:grid;gap:8px}
+.lines div{display:flex;justify-content:space-between;gap:12px}
+.lines .sub{font-size:.82rem;color:var(--muted)}
+.lines .total{border-top:2px solid var(--ink);padding-top:10px;font-weight:700;font-size:1.1rem}
+
+.offer{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px}
+.offer.mine-turn{border-color:var(--brand);box-shadow:inset 3px 0 0 var(--brand)}
+.offer-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.offer-top .amt{font:700 1.15rem var(--mono);font-variant-numeric:tabular-nums}
+.offer-sub{font-size:.84rem;color:var(--muted)}
+.inline{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.inline input{font:500 .95rem var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:9.5em}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.stars{display:flex;gap:6px}
+.stars button{font-size:1.6rem;line-height:1;background:none;border:0;cursor:pointer;color:var(--line);padding:2px}
+.stars button:hover,.stars button:focus-visible,.stars button.on{color:var(--hivis)}
+
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.notes li{padding:10px 0;border-bottom:1px solid var(--line);font-size:.9rem;display:grid;gap:2px}
+.notes li:last-child{border-bottom:0}
+.notes small{color:var(--muted);font-size:.78rem}
+.notes .unread{font-weight:600}
+.code-chip{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.code-chip code{font:700 1.3rem var(--mono);letter-spacing:.12em;background:var(--soft);color:var(--brand);padding:8px 14px;border-radius:8px}
+.shift-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:var(--muted)}
+.dot.on{background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent)}
+.people{list-style:none;margin:0;padding:0;display:grid}
+.people li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.people li:last-child{border-bottom:0}
+
+.auth-wrap{display:grid;justify-items:center;gap:18px;padding-block:40px 72px}
+.auth{width:100%;max-width:460px}
+.auth .tabs{margin:0}
+.demo-box{width:100%;max-width:460px;display:grid;gap:10px;text-align:center}
+.demo-box .actions{justify-content:center}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:10px;font-size:.92rem;z-index:50;max-width:min(92vw,480px);box-shadow:0 12px 30px -12px rgba(0,0,0,.4)}
+.toast.bad{background:var(--bad);color:#fff}
+.loading{color:var(--muted);padding:40px 0;text-align:center}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<div id="landing">
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="HandyHub home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="var(--brand)"/><path d="M9 8v18M25 8v18M9 17h16" stroke="var(--brand-ink)" stroke-width="3.4" stroke-linecap="round"/><circle cx="25" cy="8" r="3.2" fill="var(--hivis)"/></svg>
+      HandyHub
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#roles">Who it's for</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#agents">Agents</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary" href="#signin" data-nav-account>Sign in</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">Plumbers · Electricians · Cleaners · and more</span>
+      <h1>Get the job done. <span class="mark">Pay what you agreed.</span></h1>
+      <p class="lede">HandyHub connects you with trusted local pros. Post a job, compare offers, agree a price in the app, and pay by M-Pesa or cash. You see every shilling before you say yes.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#signin" data-signup-role="customer">Post a job</a>
+        <a class="btn btn-ghost" href="#signin" data-signup-role="pro">Become a pro</a>
+      </div>
+      <div class="trust"><span>M-Pesa STK push</span><span>Itemized pricing</span><span>Rated pros</span></div>
+    </div>
+
+    <div class="ticket" aria-label="Price breakdown calculator">
+      <span class="stamp">Try it</span>
+      <div class="ticket-head">
+        <span class="id">JOB #HH-20481</span>
+        <span class="chip neg" id="status">● Negotiating</span>
+      </div>
+      <div class="ticket-body">
+        <div class="field">
+          <label for="job">Job</label>
+          <select id="job">
+            <option value="1500">Fix a leaking kitchen tap</option>
+            <option value="3500" selected>Rewire a bedroom socket</option>
+            <option value="6000">Deep-clean a 2-bedroom flat</option>
+            <option value="12000">Repaint a living room</option>
+            <option value="28000">Install a solar water heater</option>
+          </select>
+        </div>
+        <div class="field">
+          <div class="price-row"><label for="price">Pro's price</label><output id="priceOut" for="price">KSh 3,500</output></div>
+          <input id="price" type="range" min="500" max="50000" step="100" value="3500" aria-describedby="priceOut">
+        </div>
+        <label class="toggle" for="viaAgent"><input id="viaAgent" type="checkbox" checked> Posted through a HandyHub agent</label>
+        <div class="lines" aria-live="polite">
+          <div><span>Pro's price</span><span id="lPro">KSh 3,500</span></div>
+          <div><span>Service fee <span id="lRate" style="color:var(--muted)">(10%)</span></span><span id="lFee">KSh 350</span></div>
+          <div class="sub" id="splitRow"><span>↳ HandyHub <span id="lHH">210</span> · Agent <span id="lAg">140</span></span><span></span></div>
+          <div class="total"><span>You'll pay</span><span id="lTotal">KSh 3,850</span></div>
+        </div>
+        <button class="btn btn-primary" id="accept" type="button">Accept offer</button>
+      </div>
+      <div class="ticket-foot"><span>Pro receives the full KSh <span id="fPro">3,500</span></span><span>Example rates</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ribbon" aria-hidden="true">
+  <div class="ribbon-track">
+    <span>Plumbing</span><span>Electrical</span><span>House cleaning</span><span>Painting</span><span>Carpentry</span><span>Appliance repair</span><span>Masonry</span><span>Gardening</span><span>Movers</span><span>Solar install</span>
+    <span>Plumbing</span><span>Electrical</span><span>House cleaning</span><span>Painting</span><span>Carpentry</span><span>Appliance repair</span><span>Masonry</span><span>Gardening</span><span>Movers</span><span>Solar install</span>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How a job moves</span>
+      <h2>From “I need someone” to “sorted”</h2>
+      <p class="lede">Every job follows the same clear path, so customers, pros and agents always know where things stand.</p>
+    </div>
+    <div class="flow">
+      <div class="step done"><strong>Open</strong><p>Post the job with photos, location and your budget. Several pros can send offers at once.</p></div>
+      <div class="step done"><strong>Negotiating</strong><p>Compare offers, counter on price, and chat until you find the right fit.</p></div>
+      <div class="step"><strong>Accepted</strong><p>Agree a price. You see the pro's price, the service fee and your total before you confirm.</p></div>
+      <div class="step"><strong>In progress</strong><p>The pro arrives and gets to work. Message them in the job thread if anything changes.</p></div>
+      <div class="step"><strong>Completed</strong><p>Pay by M-Pesa or cash, download your receipt, and rate the job.</p></div>
+    </div>
+    <p class="flow-note">Plans change. A job can be cancelled before work starts, and both sides get notified straight away.</p>
+  </div>
+</section>
+
+<section id="roles" class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Who it's for</span>
+      <h2>One app, three ways in</h2>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Roles">
+      <button class="tab" role="tab" id="t-cust" aria-controls="p-cust" aria-selected="true">Customers</button>
+      <button class="tab" role="tab" id="t-pro" aria-controls="p-pro" aria-selected="false">Pros</button>
+      <button class="tab" role="tab" id="t-agent" aria-controls="p-agent" aria-selected="false">Agents</button>
+    </div>
+
+    <div class="role" role="tabpanel" id="p-cust" aria-labelledby="t-cust">
+      <div class="role-intro">
+        <div class="who">Need a job done?</div>
+        <p class="lede">Post it yourself, or ask your agent to post it for you. Either way, you stay in control of the price.</p>
+        <div><a class="btn btn-primary" href="#signin" data-signup-role="customer">Post a job</a></div>
+      </div>
+      <ul>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Post in a minute</b><span>Describe the job, add a photo and set a location.</span></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Negotiate openly</b><span>Get offers from several pros and counter until the price is right.</span></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>No surprise charges</b><span>Pro's price, service fee and total are shown before you accept.</span></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Pay your way</b><span>M-Pesa prompt on your phone, or cash on completion. Receipts for both.</span></div></li>
+      </ul>
+    </div>
+
+    <div class="role" role="tabpanel" id="p-pro" aria-labelledby="t-pro" hidden>
+      <div class="role-intro">
+        <div class="who">Good at your trade?</div>
+        <p class="lede">Find paying work near you and keep every shilling of the price you agree. The service fee is added on top for the customer.</p>
+        <div><a class="btn btn-primary" href="#signin" data-signup-role="pro">Join as a pro</a></div>
+      </div>
+      <ul>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Browse open jobs</b><span>See what's nearby and send an offer on the ones you want.</span></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Get suggested by agents</b><span>Agents match you to their customers' jobs at your listed price.</span></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Counter-offer freely</b><span>Price the job for what it really takes.</span></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Track your earnings</b><span>Every completed job, payment and rating in one place.</span></div></li>
+      </ul>
+    </div>
+
+    <div class="role" role="tabpanel" id="p-agent" aria-labelledby="t-agent" hidden>
+      <div class="role-intro">
+        <div class="who">Know your area?</div>
+        <p class="lede">Recruit pros and customers with your referral code, post jobs for people who'd rather not use the app, and earn a share of the fee on every job.</p>
+        <div class="actions"><a class="btn btn-primary" href="#signin" data-signup-role="agent">Become an agent</a><a class="btn btn-ghost" href="#agents">See agent tools</a></div>
+      </div>
+      <ul>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Recruit with a code</b><span>Everyone who signs up with your code is linked to you.</span></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Post on a customer's behalf</b><span>Handle their requests and negotiate with pros for them.</span></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>See your cut before you price</b><span>A live commission preview updates as you set the job price.</span></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Earn on every job</b><span>A share of the service fee on each job you post or fulfil.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Pricing</span>
+      <h2>The pro keeps the full price</h2>
+      <p class="lede">HandyHub adds a small service fee on top of the agreed price. The pro never pays it. When an agent posts or fulfils the job, they get a share of that fee.</p>
+    </div>
+    <div class="pricing">
+      <div class="split">
+        <span class="lbl">Where your money goes</span>
+        <div class="bar" role="img" aria-label="Pro's price is the largest part, then HandyHub's share of the fee, then the agent's share">
+          <div class="w">Pro's price</div><div class="h">HH</div><div class="a">AG</div>
+        </div>
+        <div class="legend">
+          <div><i style="background:var(--brand)"></i><span><b>Pro's price.</b> 100% of what you agreed, paid to the pro.</span></div>
+          <div><i style="background:var(--ink)"></i><span><b>HandyHub.</b> Keeps the platform, payments and support running.</span></div>
+          <div><i style="background:var(--hivis)"></i><span><b>Agent share.</b> Paid only when an agent posted or fulfilled the job.</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Job price</th><th class="num">Fee</th><th class="num">Example</th><th class="num">You pay</th></tr></thead>
+            <tbody>
+              <tr><td>Up to KSh 2,000</td><td class="num">10%</td><td class="num">1,500</td><td class="num">1,650</td></tr>
+              <tr><td>KSh 2,001 – 10,000</td><td class="num">8%</td><td class="num">5,000</td><td class="num">5,400</td></tr>
+              <tr><td>KSh 10,001 – 30,000</td><td class="num">6%</td><td class="num">20,000</td><td class="num">21,200</td></tr>
+              <tr><td>Above KSh 30,000</td><td class="num">5%</td><td class="num">40,000</td><td class="num">42,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">Example tiers. Live rates are set by HandyHub and always shown in the app before you accept.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Built in</span>
+      <h2>Everything a job needs</h2>
+    </div>
+    <div class="feat">
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+        <h3>M-Pesa in one tap</h3>
+        <p>An STK push lands on your phone. Enter your PIN and the job is paid. Prefer cash? Mark it paid on completion.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></div>
+        <h3>Proper receipts</h3>
+        <p>Every paid job comes with an itemized receipt you can download or print for your records.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Chat per job</h3>
+        <p>Each job has its own thread, so details, photos and agreements stay with the job they belong to.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
+        <h3>Offers and counters</h3>
+        <p>Several pros can bid on an open job. Counter any offer and accept the one that suits you.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+        <h3>Never miss a move</h3>
+        <p>Alerts for new offers, counters, payments, status changes and a low wallet balance.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+        <h3>Ratings that count</h3>
+        <p>Customers rate every completed job, so good pros rise to the top.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap chat-demo">
+    <div class="sec-head" style="margin:0">
+      <span class="eyebrow">Agent-mediated jobs</span>
+      <h2>Your agent does the talking</h2>
+      <p class="lede">When an agent posts a job for you, they negotiate with the pro on your behalf. You and the pro don't message each other directly, so the deal stays on HandyHub and everyone stays protected.</p>
+    </div>
+    <div class="thread" aria-label="Example job thread">
+      <div class="sys">Job #HH-20477 · Fix bathroom geyser · Kilimani</div>
+      <div class="msg out"><small>Agent · Wanjiru</small>Hi Otieno, my customer needs the geyser element replaced tomorrow morning. Can you do KSh 2,800?</div>
+      <div class="msg in"><small>Pro · Otieno</small>Element alone is 1,500. KSh 3,200 and I'll bring it.</div>
+      <div class="msg offer"><small>Counter-offer</small>Pro's price <b>KSh 3,200</b> · fee <b>KSh 256</b> · customer pays <b>KSh 3,456</b></div>
+      <div class="msg out"><small>Agent · Wanjiru</small>Done. Customer has approved. See you at 9.</div>
+      <div class="sys">✓ Offer accepted · status: Accepted</div>
+    </div>
+  </div>
+</section>
+
+<section id="agents" class="agent">
+  <div class="wrap agent-grid">
+    <div>
+      <span class="eyebrow">For agents</span>
+      <h2 style="margin-top:14px">Run your patch like a business</h2>
+      <p class="lede" style="margin-top:18px">HandyHub agents bring the app to people who need it and earn from every job they handle.</p>
+      <ul class="agent-list">
+        <li>Clock in and out of shifts from the app</li>
+        <li>Live commission preview while you price a job</li>
+        <li>Suggest a pro and go straight into negotiation at their listed price</li>
+        <li>An earnings ledger with a withdraw button</li>
+        <li>A Performance tab: jobs completed, completion rate, customers served and top customer</li>
+      </ul>
+    </div>
+    <div class="phone" aria-label="Example agent performance screen">
+      <div class="phone-top"><b>Performance</b><span class="shift">● On shift</span></div>
+      <div class="kpis">
+        <div class="kpi"><small>Jobs completed</small><strong>47</strong></div>
+        <div class="kpi"><small>Completion rate</small><strong>92%</strong></div>
+        <div class="kpi"><small>Customers served</small><strong>31</strong></div>
+        <div class="kpi"><small>Earnings (Oct)</small><strong>18,640</strong></div>
+      </div>
+      <div class="spark">
+        <span class="lbl">Weekly earnings, KSh</span>
+        <svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="0" y1="62" x2="300" y2="62" stroke="var(--line)" stroke-width="1"/>
+          <path d="M0 52 L75 44 L150 36 L225 28 L300 12 L300 62 L0 62 Z" fill="var(--brand)" opacity=".14"/>
+          <path d="M0 52 L75 44 L150 36 L225 28 L300 12" fill="none" stroke="var(--brand)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+          <circle cx="296" cy="12" r="4" fill="var(--hivis)" stroke="var(--brand)" stroke-width="2"/>
+        </svg>
+      </div>
+      <p class="sample">Sample figures</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Questions</span>
+      <h2>Good to know</h2>
+    </div>
+    <div class="faq">
+      <details open><summary>Does the pro pay any commission?</summary><p>No. The pro receives the full price you agreed. The service fee is added on top and shown to you before you accept.</p></details>
+      <details><summary>How does M-Pesa payment work?</summary><p>When the job is done, HandyHub sends an M-Pesa prompt to your phone. Enter your PIN to pay, and the job is marked paid once M-Pesa confirms it. You'll get a receipt straight away.</p></details>
+      <details><summary>Can I pay in cash?</summary><p>Yes. Choose cash when you complete the job. The service fee is settled through the pro's HandyHub wallet, and you still get a receipt.</p></details>
+      <details><summary>What does an agent do?</summary><p>Agents are HandyHub representatives in your area. They can post jobs for you, find a suitable pro and agree the price on your behalf. They earn a share of the service fee, not extra on top.</p></details>
+      <details><summary>Why can't I message the pro directly on some jobs?</summary><p>On jobs an agent posted for you, the agent handles the conversation. This keeps the agreement in one place and protects both you and the pro.</p></details>
+      <details><summary>What if I need to cancel?</summary><p>You can cancel before work starts. The pro, and your agent if you have one, are notified immediately.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="get" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <div style="display:grid;gap:16px">
+        <h2>Got a job? Got skills?</h2>
+        <p class="lede">Create a free account on the web today. Customers, pros and agents all sign in from the same place, and the Android and iOS apps are on the way.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-hivis" href="#signin" data-signup-role="customer">Post your first job</a>
+        <a class="btn btn-ghost" href="#signin" data-signup-role="pro">Sign up as a pro</a>
+        <div class="code-box">Have a referral code? <span>AGT-7K2Q</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top" style="font-size:1.3rem">
+      <svg width="26" height="26" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="var(--brand)"/><path d="M9 8v18M25 8v18M9 17h16" stroke="var(--brand-ink)" stroke-width="3.4" stroke-linecap="round"/><circle cx="25" cy="8" r="3.2" fill="var(--hivis)"/></svg>
+      HandyHub
+    </a>
+    <nav aria-label="Footer"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#agents">Agents</a><a href="#faq">FAQ</a><a href="#signin" data-nav-account>Sign in</a></nav>
+    <span>© 2026 HandyHub · Nairobi, Kenya</span>
+  </div>
+</footer>
+</div>
+
+<div id="app" hidden></div>
+
+<script>
+(function(){
+  const tiers=[[2000,.10],[10000,.08],[30000,.06],[Infinity,.05]];
+  const AGENT_SHARE=.4;
+  const $=id=>document.getElementById(id);
+  const fmt=n=>Math.round(n).toLocaleString('en-KE');
+  const price=$('price'), job=$('job'), via=$('viaAgent');
+  function rate(p){for(const [max,r] of tiers){if(p<=max)return r}}
+  function render(){
+    const p=+price.value, r=rate(p), fee=p*r, ag=via.checked?fee*AGENT_SHARE:0;
+    $('priceOut').textContent='KSh '+fmt(p);
+    $('lPro').textContent='KSh '+fmt(p);
+    $('lRate').textContent='('+Math.round(r*100)+'%)';
+    $('lFee').textContent='KSh '+fmt(fee);
+    $('splitRow').querySelector('span').innerHTML=via.checked
+      ? '↳ HandyHub '+fmt(fee-ag)+' · Agent '+fmt(ag)
+      : '↳ HandyHub '+fmt(fee);
+    $('lTotal').textContent='KSh '+fmt(p+fee);
+    $('fPro').textContent=fmt(p);
+    resetStatus();
+  }
+  function resetStatus(){const s=$('status');s.className='chip neg';s.textContent='● Negotiating';$('accept').textContent='Accept offer';$('accept').disabled=false}
+  job.addEventListener('change',()=>{price.value=job.value;render()});
+  price.addEventListener('input',render);
+  via.addEventListener('change',render);
+  $('accept').addEventListener('click',()=>{const s=$('status');s.className='chip ok';s.textContent='✓ Accepted';$('accept').textContent='Offer accepted';$('accept').disabled=true});
+  render();
+
+  const tabs=[...document.querySelectorAll('.tab')];
+  function select(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>select(t));
+    t.addEventListener('keydown',e=>{
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];select(n);n.focus()}
+    });
+  });
+  select(tabs[0]);
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ============================================================
+   HandyHub web app
+   To go live, paste your Supabase project URL and anon (public)
+   key below. Leave them empty to run in demo mode, where data is
+   kept only in this browser.
+   ============================================================ */
+const HANDYHUB_CONFIG = {
+  supabaseUrl: '',
+  supabaseAnonKey: ''
+};
+
+(function () {
+  'use strict';
+
+  /* ---------- shared helpers ---------- */
+  const DEFAULT_TIERS = [
+    { min: 0, max: 2000, rate: 0.10, share: 0.4 },
+    { min: 2001, max: 10000, rate: 0.08, share: 0.4 },
+    { min: 10001, max: 30000, rate: 0.06, share: 0.4 },
+    { min: 30001, max: null, rate: 0.05, share: 0.4 }
+  ];
+  let TIERS = DEFAULT_TIERS;
+  const SERVICES = ['Plumbing', 'Electrical', 'House cleaning', 'Painting', 'Carpentry', 'Appliance repair', 'Masonry', 'Gardening', 'Movers', 'Solar install'];
+  const STATUS = { open: 'Open', negotiating: 'Negotiating', accepted: 'Accepted', in_progress: 'In progress', completed: 'Completed', cancelled: 'Cancelled' };
+
+  function quote(price, hasAgent) {
+    price = Math.round(Number(price) || 0);
+    const t = TIERS.find(t => price >= t.min && (t.max == null || price <= t.max)) || TIERS[TIERS.length - 1];
+    const fee = Math.round(price * t.rate);
+    const agent = hasAgent ? Math.round(fee * t.share) : 0;
+    return { price, rate: t.rate, fee, agent, hh: fee - agent, total: price + fee };
+  }
+  const ksh = n => 'KSh ' + Math.round(Number(n) || 0).toLocaleString('en-KE');
+  const pct = r => Math.round(r * 100) + '%';
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const first = n => esc(String(n || '').trim().split(/\s+/)[0] || 'there');
+  const when = iso => { if (!iso) return ''; const d = new Date(iso); return d.toLocaleDateString('en-KE', { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('en-KE', { hour: '2-digit', minute: '2-digit' }); };
+  const byNew = (a, b) => String(b.created_at).localeCompare(String(a.created_at));
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const chip = s => `<span class="st st-${esc(s)}">${esc(STATUS[s] || s)}</span>`;
+
+  /* ---------- demo backend (browser only) ---------- */
+  function DemoBackend() {
+    const KEY = 'handyhub-demo-v1';
+    let mem = null;
+    const rid = () => Math.random().toString(36).slice(2, 10);
+    const ago = h => new Date(Date.now() - h * 3600e3).toISOString();
+
+    function seed() {
+      const q2 = quote(3200, true), q3 = quote(6000, true);
+      return {
+        session: null,
+        users: [
+          { id: 'u-cust', email: 'customer@demo.ke', password: 'demo1234', name: 'Achieng Otieno', phone: '0712345678', role: 'customer', referred_by: 'u-agent' },
+          { id: 'u-cust2', email: 'brian@demo.ke', password: 'demo1234', name: 'Brian Mutua', phone: '0733000111', role: 'customer', referred_by: 'u-agent' },
+          { id: 'u-pro', email: 'pro@demo.ke', password: 'demo1234', name: 'Otieno Kamau', phone: '0722111222', role: 'pro', trade: 'Plumbing' },
+          { id: 'u-pro2', email: 'mary@demo.ke', password: 'demo1234', name: 'Mary Wanjiku', phone: '0711222333', role: 'pro', trade: 'Electrical' },
+          { id: 'u-agent', email: 'agent@demo.ke', password: 'demo1234', name: 'Wanjiru Mwangi', phone: '0700123456', role: 'agent', ref_code: 'AGT-7K2Q' }
+        ],
+        jobs: [
+          { id: 'j1', customer_id: 'u-cust', agent_id: null, pro_id: null, title: 'Fix a leaking kitchen tap', service: 'Plumbing', location: 'Kilimani', budget: 1500, description: 'Tap drips constantly and the handle is loose.', status: 'negotiating', created_at: ago(5) },
+          { id: 'j2', customer_id: 'u-cust', agent_id: 'u-agent', pro_id: 'u-pro', title: 'Replace bathroom geyser element', service: 'Plumbing', location: 'Kilimani', budget: 2800, description: 'Geyser stopped heating. Element probably burnt.', status: 'accepted', price: 3200, fee_rate: q2.rate, fee_amount: q2.fee, agent_share_amount: q2.agent, total: q2.total, created_at: ago(30) },
+          { id: 'j3', customer_id: 'u-cust2', agent_id: 'u-agent', pro_id: 'u-pro2', title: 'Deep clean a 2-bedroom flat', service: 'House cleaning', location: 'Westlands', budget: 6000, description: 'Move-out clean including kitchen and windows.', status: 'completed', price: 6000, fee_rate: q3.rate, fee_amount: q3.fee, agent_share_amount: q3.agent, total: q3.total, paid_method: 'cash', paid_at: ago(50), rating: 5, created_at: ago(80) },
+          { id: 'j4', customer_id: 'u-cust2', agent_id: null, pro_id: null, title: 'Install two ceiling lights', service: 'Electrical', location: 'Westlands', budget: 2500, description: 'Wiring is already in place, need fittings mounted and connected.', status: 'open', created_at: ago(2) }
+        ],
+        offers: [
+          { id: 'o1', job_id: 'j1', pro_id: 'u-pro', amount: 1800, from_role: 'pro', status: 'pending', created_at: ago(4) },
+          { id: 'o2', job_id: 'j1', pro_id: 'u-pro2', amount: 1700, from_role: 'pro', status: 'pending', created_at: ago(3) },
+          { id: 'o3', job_id: 'j2', pro_id: 'u-pro', amount: 3200, from_role: 'pro', status: 'accepted', created_at: ago(29) }
+        ],
+        shifts: [],
+        notes: [
+          { id: 'n1', user_id: 'u-cust', body: 'Mary Wanjiku offered KSh 1,700 on "Fix a leaking kitchen tap".', job_id: 'j1', read: false, created_at: ago(3) },
+          { id: 'n2', user_id: 'u-pro', body: 'Your offer of KSh 3,200 on "Replace bathroom geyser element" was accepted.', job_id: 'j2', read: false, created_at: ago(28) }
+        ]
+      };
+    }
+    function db() {
+      if (mem) return mem;
+      try { const raw = localStorage.getItem(KEY); if (raw) mem = JSON.parse(raw); } catch (e) { /* storage blocked */ }
+      if (!mem || !mem.users) mem = seed();
+      return mem;
+    }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { /* storage blocked */ } }
+    const user = id => db().users.find(u => u.id === id);
+    const me = () => (db().session ? user(db().session) : null);
+    const pub = u => u && { id: u.id, full_name: u.name, role: u.role, trade: u.trade, ref_code: u.ref_code, phone: u.phone };
+    const named = j => ({ ...j, customer_name: user(j.customer_id)?.name, pro_name: user(j.pro_id)?.name, agent_name: user(j.agent_id)?.name });
+    const need = () => { const m = me(); if (!m) throw new Error('Your session ended. Please sign in again.'); return m; };
+    const job = id => { const j = db().jobs.find(j => j.id === id); if (!j) throw new Error('That job no longer exists.'); return j; };
+    const owner = j => j.agent_id || j.customer_id;
+    const note = (uid, body, jid) => { if (uid) db().notes.unshift({ id: rid(), user_id: uid, body, job_id: jid, read: false, created_at: new Date().toISOString() }); };
+    const tell = (j, body, exceptId) => [j.customer_id, j.agent_id, j.pro_id].filter((x, i, a) => x && x !== exceptId && a.indexOf(x) === i).forEach(u => note(u, body, j.id));
+
+    function complete(j, method) {
+      j.status = 'completed'; j.paid_method = method; j.paid_at = new Date().toISOString();
+      if (method === 'mpesa') j.mpesa_receipt = 'SJ' + rid().toUpperCase().slice(0, 8);
+      tell(j, `"${j.title}" was paid (${method === 'cash' ? 'cash' : 'M-Pesa'}) and marked completed.`);
+    }
+
+    return {
+      mode: 'demo',
+      async session() { return pub(me()); },
+      async signIn(email, password) {
+        const u = db().users.find(u => u.email.toLowerCase() === String(email).trim().toLowerCase());
+        if (!u || u.password !== password) throw new Error('That email and password do not match an account.');
+        db().session = u.id; save(); return pub(u);
+      },
+      async signUp(d) {
+        if (db().users.some(u => u.email.toLowerCase() === d.email.trim().toLowerCase())) throw new Error('An account with that email already exists. Sign in instead.');
+        let ref = null;
+        if (d.referral) {
+          const a = db().users.find(u => u.role === 'agent' && u.ref_code === d.referral.trim().toUpperCase());
+          if (!a) throw new Error('That referral code was not found. Check it, or leave it blank.');
+          ref = a.id;
+        }
+        const u = { id: 'u-' + rid(), email: d.email.trim(), password: d.password, name: d.name.trim(), phone: d.phone.trim(), role: d.role, trade: d.role === 'pro' ? d.trade : null, referred_by: ref, ref_code: d.role === 'agent' ? 'AGT-' + rid().slice(0, 4).toUpperCase() : null };
+        db().users.push(u); db().session = u.id; save(); return pub(u);
+      },
+      async signOut() { db().session = null; save(); },
+      async loadTiers() { return DEFAULT_TIERS; },
+      async openJobs() { return db().jobs.filter(j => j.status === 'open' || j.status === 'negotiating').map(named).sort(byNew); },
+      async myJobs() {
+        const m = need(); const col = { customer: 'customer_id', pro: 'pro_id', agent: 'agent_id' }[m.role];
+        return db().jobs.filter(j => j[col] === m.id).map(named).sort(byNew);
+      },
+      async myOfferJobIds() { const m = need(); return new Set(db().offers.filter(o => o.pro_id === m.id).map(o => o.job_id)); },
+      async getJob(id) { return named(job(id)); },
+      async offersFor(id) { return db().offers.filter(o => o.job_id === id).map(o => ({ ...o, pro_name: user(o.pro_id)?.name })).sort((a, b) => String(a.created_at).localeCompare(String(b.created_at))); },
+      async createJob(d) {
+        const m = need(); let customer = m.id, agent = null;
+        if (m.role === 'agent') {
+          const c = user(d.customer_id);
+          if (!c || c.role !== 'customer' || c.referred_by !== m.id) throw new Error('Choose one of your linked customers.');
+          customer = c.id; agent = m.id;
+        } else if (m.role !== 'customer') throw new Error('Only customers and agents can post jobs.');
+        const j = { id: 'j-' + rid(), customer_id: customer, agent_id: agent, pro_id: null, title: d.title, service: d.service, location: d.location, budget: d.budget || null, description: d.description, status: 'open', created_at: new Date().toISOString() };
+        db().jobs.push(j);
+        db().users.filter(u => u.role === 'pro').forEach(p => note(p.id, `New ${j.service.toLowerCase()} job in ${j.location}: "${j.title}".`, j.id));
+        if (agent) note(customer, `${m.name} posted "${j.title}" for you.`, j.id);
+        save(); return j.id;
+      },
+      async makeOffer(jobId, amount) {
+        const m = need(); const j = job(jobId);
+        if (m.role !== 'pro') throw new Error('Only pros can send offers.');
+        if (!['open', 'negotiating'].includes(j.status)) throw new Error('This job is no longer taking offers.');
+        if (db().offers.some(o => o.job_id === jobId && o.pro_id === m.id && o.status === 'pending')) throw new Error('You already have an offer waiting on this job.');
+        db().offers.push({ id: 'o-' + rid(), job_id: jobId, pro_id: m.id, amount, from_role: 'pro', status: 'pending', created_at: new Date().toISOString() });
+        j.status = 'negotiating';
+        note(owner(j), `${m.name} offered ${ksh(amount)} on "${j.title}".`, j.id);
+        save();
+      },
+      async counterOffer(offerId, amount) {
+        const m = need(); const o = db().offers.find(o => o.id === offerId); if (!o) throw new Error('That offer no longer exists.');
+        const j = job(o.job_id);
+        if (o.status !== 'pending') throw new Error('That offer has already been answered.');
+        const isOwner = m.id === owner(j), isPro = m.id === o.pro_id;
+        if (!(o.from_role === 'pro' ? isOwner : isPro)) throw new Error('You can only counter the other side’s offer.');
+        o.status = 'countered';
+        db().offers.push({ id: 'o-' + rid(), job_id: j.id, pro_id: o.pro_id, amount, from_role: isPro ? 'pro' : (j.agent_id ? 'agent' : 'customer'), status: 'pending', created_at: new Date().toISOString() });
+        note(isPro ? owner(j) : o.pro_id, `${m.name} countered with ${ksh(amount)} on "${j.title}".`, j.id);
+        save();
+      },
+      async acceptOffer(offerId) {
+        const m = need(); const o = db().offers.find(o => o.id === offerId); if (!o) throw new Error('That offer no longer exists.');
+        const j = job(o.job_id);
+        if (o.status !== 'pending' || !['open', 'negotiating'].includes(j.status)) throw new Error('That offer can no longer be accepted.');
+        const isOwner = m.id === owner(j), isPro = m.id === o.pro_id;
+        if (!(o.from_role === 'pro' ? isOwner : isPro)) throw new Error('You can only accept the other side’s offer.');
+        const q = quote(o.amount, !!j.agent_id);
+        Object.assign(j, { pro_id: o.pro_id, price: q.price, fee_rate: q.rate, fee_amount: q.fee, agent_share_amount: q.agent, total: q.total, status: 'accepted' });
+        db().offers.forEach(x => { if (x.job_id === j.id && x.status === 'pending') x.status = x.id === o.id ? 'accepted' : 'declined'; });
+        tell(j, `"${j.title}" was agreed at ${ksh(q.price)}.`, m.id);
+        save();
+      },
+      async setStatus(jobId, status) {
+        const m = need(); const j = job(jobId);
+        if (status === 'in_progress') {
+          if (m.id !== j.pro_id || j.status !== 'accepted') throw new Error('Only the assigned pro can start an accepted job.');
+        } else if (status === 'cancelled') {
+          if (![j.customer_id, j.agent_id].includes(m.id) || !['open', 'negotiating', 'accepted'].includes(j.status)) throw new Error('This job can no longer be cancelled.');
+          db().offers.forEach(x => { if (x.job_id === j.id && x.status === 'pending') x.status = 'declined'; });
+        } else throw new Error('Unknown status.');
+        j.status = status;
+        tell(j, status === 'cancelled' ? `"${j.title}" was cancelled.` : `${m.name} started work on "${j.title}".`, m.id);
+        save();
+      },
+      async payCash(jobId) {
+        const m = need(); const j = job(jobId);
+        if (![j.customer_id, j.agent_id, j.pro_id].includes(m.id) || !['accepted', 'in_progress'].includes(j.status)) throw new Error('This job cannot be paid right now.');
+        complete(j, 'cash'); save();
+      },
+      async payMpesa(jobId) {
+        const m = need(); const j = job(jobId);
+        if (![j.customer_id, j.agent_id].includes(m.id) || !['accepted', 'in_progress'].includes(j.status)) throw new Error('This job cannot be paid right now.');
+        await sleep(2200); // stands in for the customer approving the STK prompt
+        complete(j, 'mpesa'); save();
+      },
+      async rate(jobId, score) {
+        const m = need(); const j = job(jobId);
+        if (m.id !== j.customer_id || j.status !== 'completed' || j.rating) throw new Error('This job cannot be rated.');
+        j.rating = score; note(j.pro_id, `${m.name} rated "${j.title}" ${score}/5.`, j.id); save();
+      },
+      async myCustomers() { const m = need(); return db().users.filter(u => u.role === 'customer' && u.referred_by === m.id).map(pub); },
+      async currentShift() { const m = need(); return db().shifts.find(s => s.agent_id === m.id && !s.clock_out) || null; },
+      async toggleShift() {
+        const m = need(); const s = db().shifts.find(s => s.agent_id === m.id && !s.clock_out);
+        if (s) s.clock_out = new Date().toISOString(); else db().shifts.push({ id: rid(), agent_id: m.id, clock_in: new Date().toISOString(), clock_out: null });
+        save(); return !s;
+      },
+      async notifications() { const m = need(); return db().notes.filter(n => n.user_id === m.id).slice(0, 8); },
+      async markRead() { const m = need(); db().notes.forEach(n => { if (n.user_id === m.id) n.read = true; }); save(); },
+      async resetDemo() { mem = seed(); save(); }
+    };
+  }
+
+  /* ---------- Supabase backend ---------- */
+  function SupabaseBackend(url, key) {
+    const sb = window.supabase.createClient(url, key);
+    let me = null;
+    const ok = ({ data, error }) => { if (error) throw new Error(error.message); return data; };
+    const rpc = async (fn, args) => ok(await sb.rpc(fn, args));
+    const jobSel = '*, customer:profiles!jobs_customer_id_fkey(full_name), pro:profiles!jobs_pro_id_fkey(full_name), agent:profiles!jobs_agent_id_fkey(full_name)';
+    const named = j => ({ ...j, customer_name: j.customer?.full_name, pro_name: j.pro?.full_name, agent_name: j.agent?.full_name });
+    async function loadMe() {
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) { me = null; return null; }
+      const p = ok(await sb.from('profiles').select('*').eq('id', session.user.id).single());
+      const priv = (await sb.from('profile_private').select('phone').eq('user_id', session.user.id).maybeSingle()).data;
+      me = { ...p, phone: priv?.phone || '' };
+      return me;
+    }
+    return {
+      mode: 'live',
+      session: loadMe,
+      async signIn(email, password) { ok(await sb.auth.signInWithPassword({ email: email.trim(), password })); return loadMe(); },
+      async signUp(d) {
+        const r = ok(await sb.auth.signUp({ email: d.email.trim(), password: d.password, options: { data: { full_name: d.name.trim(), phone: d.phone.trim(), role: d.role, trade: d.role === 'pro' ? d.trade : null, referral_code: d.referral ? d.referral.trim().toUpperCase() : null } } }));
+        if (!r.session) return { needsConfirm: true };
+        return loadMe();
+      },
+      async signOut() { await sb.auth.signOut(); me = null; },
+      async loadTiers() {
+        const rows = ok(await sb.from('agent_commission_tiers').select('*').order('min_price'));
+        return rows.length ? rows.map(r => ({ min: Number(r.min_price), max: r.max_price == null ? null : Number(r.max_price), rate: Number(r.fee_rate), share: Number(r.agent_share_rate) })) : DEFAULT_TIERS;
+      },
+      async openJobs() { return ok(await sb.from('jobs').select(jobSel).in('status', ['open', 'negotiating']).order('created_at', { ascending: false })).map(named); },
+      async myJobs() {
+        const col = { customer: 'customer_id', pro: 'pro_id', agent: 'agent_id' }[me.role];
+        return ok(await sb.from('jobs').select(jobSel).eq(col, me.id).order('created_at', { ascending: false })).map(named);
+      },
+      async myOfferJobIds() { return new Set(ok(await sb.from('job_offers').select('job_id').eq('pro_id', me.id)).map(o => o.job_id)); },
+      async getJob(id) { return named(ok(await sb.from('jobs').select(jobSel).eq('id', id).single())); },
+      async offersFor(id) { return ok(await sb.from('job_offers').select('*, pro:profiles!job_offers_pro_id_fkey(full_name)').eq('job_id', id).order('created_at')).map(o => ({ ...o, pro_name: o.pro?.full_name })); },
+      createJob: d => rpc('create_job', { p_title: d.title, p_service: d.service, p_description: d.description, p_location: d.location, p_budget: d.budget || null, p_customer_id: d.customer_id || null }),
+      makeOffer: (job, amount) => rpc('make_offer', { p_job_id: job, p_amount: amount }),
+      counterOffer: (offer, amount) => rpc('counter_offer', { p_offer_id: offer, p_amount: amount }),
+      acceptOffer: offer => rpc('accept_offer', { p_offer_id: offer }),
+      setStatus: (job, status) => rpc('set_job_status', { p_job_id: job, p_status: status }),
+      payCash: job => rpc('record_job_payment', { p_job_id: job }),
+      async payMpesa(job, phone) {
+        // Needs the "mpesa-stk" Edge Function, which holds the Daraja credentials.
+        const { data, error } = await sb.functions.invoke('mpesa-stk', { body: { job_id: job, phone } });
+        if (error) { const msg = await error.context?.json?.().then(b => b.error).catch(() => null); throw new Error(msg || 'M-Pesa is not connected yet. Pay in cash for now, or try again later.'); }
+        for (let i = 0; i < 30; i++) { // wait up to ~90s for the callback to confirm
+          await sleep(3000);
+          const j = ok(await sb.from('jobs').select('status').eq('id', job).single());
+          if (j.status === 'completed') return data;
+        }
+        throw new Error('No confirmation from M-Pesa yet. If you approved the prompt, refresh in a minute.');
+      },
+      rate: (job, score) => rpc('rate_job', { p_job_id: job, p_score: score }),
+      async myCustomers() { return ok(await sb.from('profiles').select('*').eq('referred_by', me.id).eq('role', 'customer').order('full_name')); },
+      async currentShift() { return ok(await sb.from('agent_shifts').select('*').eq('agent_id', me.id).is('clock_out', null).maybeSingle()); },
+      toggleShift: () => rpc('toggle_shift', {}),
+      async notifications() { return ok(await sb.from('notifications').select('*').eq('user_id', me.id).order('created_at', { ascending: false }).limit(8)); },
+      async markRead() { await sb.from('notifications').update({ read: true }).eq('user_id', me.id).eq('read', false); }
+    };
+  }
+
+  const live = HANDYHUB_CONFIG.supabaseUrl && HANDYHUB_CONFIG.supabaseAnonKey && window.supabase;
+  const api = live ? SupabaseBackend(HANDYHUB_CONFIG.supabaseUrl, HANDYHUB_CONFIG.supabaseAnonKey) : DemoBackend();
+
+  /* ---------- UI state ---------- */
+  const S = { user: null, jobId: null, tab: null, postOpen: false, authTab: 'in', signupRole: 'customer', authError: '', flash: '' };
+  const landing = document.getElementById('landing');
+  const appEl = document.getElementById('app');
+
+  function toast(msg, bad) {
+    document.querySelectorAll('.toast').forEach(x => x.remove());
+    const t = document.createElement('div');
+    t.className = 'toast' + (bad ? ' bad' : ''); t.setAttribute('role', bad ? 'alert' : 'status'); t.textContent = msg;
+    document.body.appendChild(t); setTimeout(() => t.remove(), bad ? 5200 : 3200);
+  }
+
+  /* ---------- routing ---------- */
+  async function route() {
+    const h = location.hash.slice(1);
+    const inApp = h === 'signin' || h === 'app';
+    landing.hidden = inApp; appEl.hidden = !inApp;
+    if (inApp) {
+      if (!S.user) { try { S.user = await api.session(); } catch (e) { S.user = null; } }
+      if (S.user) {
+        if (h === 'signin') { location.hash = 'app'; return; }
+        await renderApp();
+      } else renderAuth();
+      window.scrollTo(0, 0);
+    }
+    updateNav();
+  }
+  function updateNav() {
+    document.querySelectorAll('[data-nav-account]').forEach(a => {
+      a.textContent = S.user ? 'My dashboard' : 'Sign in';
+      a.setAttribute('href', S.user ? '#app' : '#signin');
+    });
+  }
+
+  /* ---------- auth ---------- */
+  function renderAuth() {
+    const r = S.signupRole;
+    const signIn = `
+      <form class="form" data-form="signin" novalidate>
+        <label for="si-email">Email<input id="si-email" name="email" type="email" autocomplete="email" required></label>
+        <label for="si-pass">Password<input id="si-pass" name="password" type="password" autocomplete="current-password" required></label>
+        ${S.authError ? `<p class="err" role="alert">${esc(S.authError)}</p>` : ''}
+        <button class="btn btn-primary" type="submit">Sign in</button>
+        <p class="hint">New to HandyHub? <a href="#signin" data-act="auth-tab" data-v="up">Create an account</a></p>
+      </form>`;
+    const signUp = `
+      <form class="form" data-form="signup" novalidate>
+        <fieldset style="border:0;padding:0;margin:0;display:grid;gap:8px">
+          <legend class="hint" style="margin-bottom:6px">I want to…</legend>
+          <div class="seg" role="radiogroup">
+            <label><input type="radio" name="role" value="customer" ${r === 'customer' ? 'checked' : ''}><span>Hire a pro<em>Customer</em></span></label>
+            <label><input type="radio" name="role" value="pro" ${r === 'pro' ? 'checked' : ''}><span>Find work<em>Pro</em></span></label>
+            <label><input type="radio" name="role" value="agent" ${r === 'agent' ? 'checked' : ''}><span>Earn as agent<em>Agent</em></span></label>
+          </div>
+        </fieldset>
+        <label for="su-name">Full name<input id="su-name" name="name" autocomplete="name" required></label>
+        <div class="row">
+          <label for="su-phone">M-Pesa number<input id="su-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0712 345 678" required></label>
+          <label for="su-trade" ${r === 'pro' ? '' : 'hidden'} data-pro-only>Your trade<select id="su-trade" name="trade">${SERVICES.map(s => `<option>${s}</option>`).join('')}</select></label>
+        </div>
+        <label for="su-email">Email<input id="su-email" name="email" type="email" autocomplete="email" required></label>
+        <label for="su-pass">Password<input id="su-pass" name="password" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></label>
+        <label for="su-ref">Referral code <span class="hint">(optional, from your agent)</span><input id="su-ref" name="referral" autocomplete="off" placeholder="AGT-XXXX"></label>
+        ${S.authError ? `<p class="err" role="alert">${esc(S.authError)}</p>` : ''}
+        <button class="btn btn-primary" type="submit">Create account</button>
+        <p class="hint">Already have an account? <a href="#signin" data-act="auth-tab" data-v="in">Sign in</a></p>
+      </form>`;
+    appEl.innerHTML = `
+      <div class="wrap auth-wrap">
+        <a class="logo" href="#top" aria-label="Back to the HandyHub website">${logoSvg(34)} HandyHub</a>
+        <div class="panel auth">
+          <div class="tabs" role="tablist" aria-label="Account">
+            <button class="tab" role="tab" type="button" data-act="auth-tab" data-v="in" aria-selected="${S.authTab === 'in'}">Sign in</button>
+            <button class="tab" role="tab" type="button" data-act="auth-tab" data-v="up" aria-selected="${S.authTab === 'up'}">Create account</button>
+          </div>
+          ${S.flash ? `<p class="demo-note" role="status">${esc(S.flash)}</p>` : ''}
+          ${S.authTab === 'in' ? signIn : signUp}
+        </div>
+        ${api.mode === 'demo' ? `
+        <div class="demo-box">
+          <p class="hint">Demo mode. Try it with an example account:</p>
+          <div class="actions">
+            <button class="btn btn-quiet btn-sm" type="button" data-act="demo" data-v="customer@demo.ke">Customer</button>
+            <button class="btn btn-quiet btn-sm" type="button" data-act="demo" data-v="pro@demo.ke">Pro</button>
+            <button class="btn btn-quiet btn-sm" type="button" data-act="demo" data-v="agent@demo.ke">Agent</button>
+          </div>
+          <p class="hint">Accounts and jobs you create here are saved only in this browser.</p>
+        </div>` : ''}
+        <a class="back" href="#top">← Back to the website</a>
+      </div>`;
+    const f = appEl.querySelector('form input:not([type=radio])'); if (f) f.focus({ preventScroll: true });
+  }
+
+  /* ---------- app shell ---------- */
+  function logoSvg(s) {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="var(--brand)"/><path d="M9 8v18M25 8v18M9 17h16" stroke="var(--brand-ink)" stroke-width="3.4" stroke-linecap="round"/><circle cx="25" cy="8" r="3.2" fill="var(--hivis)"/></svg>`;
+  }
+  function bar() {
+    const u = S.user;
+    return `<header class="app-bar"><div class="wrap">
+      <a class="logo" href="#top" aria-label="HandyHub website">${logoSvg(28)} HandyHub</a>
+      <div class="who">
+        <span class="nm">${esc(u.full_name)}</span><span class="role-chip">${esc(u.role)}</span>
+        <button class="btn btn-quiet btn-sm" type="button" data-act="signout">Sign out</button>
+      </div></div></header>`;
+  }
+
+  async function renderApp() {
+    appEl.innerHTML = bar() + `<main class="wrap app-main" id="app-main"><p class="loading">Loading…</p></main>`;
+    const main = document.getElementById('app-main');
+    try {
+      TIERS = await api.loadTiers().catch(() => DEFAULT_TIERS);
+      const body = S.jobId ? await jobView(S.jobId) : await dashboard();
+      main.innerHTML = (api.mode === 'demo' ? `<p class="demo-note">Demo mode: everything here is example data saved only in this browser. <button class="back" type="button" data-act="reset" style="display:inline">Reset demo data</button></p>` : '') + body;
+    } catch (e) {
+      main.innerHTML = `<div class="panel"><p class="err">${esc(e.message)}</p><button class="btn btn-quiet btn-sm" type="button" data-act="home">Back to dashboard</button></div>`;
+    }
+  }
+
+  function jobRows(jobs, opts = {}) {
+    if (!jobs.length) return `<p class="empty">${opts.empty || 'No jobs yet.'}</p>`;
+    return `<div class="job-list">${jobs.map(j => `
+      <button class="job-row" type="button" data-act="open-job" data-id="${esc(j.id)}">
+        <span class="t">${esc(j.title)}</span>
+        <span class="r">${chip(j.status)}<span class="amt">${j.price ? ksh(j.price) : j.budget ? '~' + ksh(j.budget) : '—'}</span></span>
+        <span class="m">${esc(j.service)} · ${esc(j.location)}${opts.showCustomer ? ' · ' + esc(j.customer_name || '') : ''}${opts.offered && opts.offered.has(j.id) ? ' · <span class="tag">Offer sent</span>' : ''}</span>
+      </button>`).join('')}</div>`;
+  }
+
+  function notesPanel(notes) {
+    return `<section class="panel" aria-labelledby="notes-h"><div class="panel-head"><h3 id="notes-h">Notifications</h3>${notes.some(n => !n.read) ? '<button class="back" type="button" data-act="read-all">Mark all read</button>' : ''}</div>
+      ${notes.length ? `<ul class="notes">${notes.map(n => `<li class="${n.read ? '' : 'unread'}">${esc(n.body)}<small>${when(n.created_at)}</small></li>`).join('')}</ul>` : '<p class="hint">Nothing new.</p>'}</section>`;
+  }
+
+  function postForm(role, customers) {
+    const agent = role === 'agent';
+    if (agent && !customers.length) return `<section class="panel"><h3>Post a job for a customer</h3><p class="empty">You have no linked customers yet. Share your referral code; customers who sign up with it appear here.</p></section>`;
+    return `<section class="panel" aria-labelledby="post-h"><h3 id="post-h">${agent ? 'Post a job for a customer' : 'Post a job'}</h3>
+      <form class="form" data-form="post" novalidate>
+        ${agent ? `<label for="pj-cust">Customer<select id="pj-cust" name="customer_id" required>${customers.map(c => `<option value="${esc(c.id)}">${esc(c.full_name)}</option>`).join('')}</select></label>` : ''}
+        <label for="pj-title">What needs doing?<input id="pj-title" name="title" maxlength="80" placeholder="e.g. Fix a leaking kitchen tap" required></label>
+        <div class="row">
+          <label for="pj-service">Service<select id="pj-service" name="service">${SERVICES.map(s => `<option>${s}</option>`).join('')}</select></label>
+          <label for="pj-loc">Location<input id="pj-loc" name="location" placeholder="e.g. Kilimani, Nairobi" required></label>
+        </div>
+        <label for="pj-budget">Budget (KSh)<input id="pj-budget" name="budget" type="number" min="100" step="50" inputmode="numeric" placeholder="e.g. 2000" data-preview="budget" data-agent="${agent ? 1 : 0}"></label>
+        <div class="preview" data-preview-out="budget" aria-live="polite">${agent ? 'Enter a budget to preview your commission.' : 'Enter a budget to preview the service fee.'}</div>
+        <label for="pj-desc">Details<textarea id="pj-desc" name="description" maxlength="600" placeholder="Describe the problem, access, timing…"></textarea></label>
+        <div class="actions"><button class="btn btn-primary" type="submit">Post job</button><button class="btn btn-quiet" type="button" data-act="toggle-post">Cancel</button></div>
+      </form></section>`;
+  }
+
+  function previewText(kind, amount, hasAgent) {
+    if (!amount || amount < 1) return null;
+    const q = quote(amount, hasAgent);
+    if (kind === 'budget') return hasAgent
+      ? `<span>Service fee at ${pct(q.rate)}: <b>${ksh(q.fee)}</b></span><span>Your commission: <b>${ksh(q.agent)}</b> · customer pays about <b>${ksh(q.total)}</b></span>`
+      : `<span>Service fee at ${pct(q.rate)}: <b>${ksh(q.fee)}</b></span><span>You'd pay about <b>${ksh(q.total)}</b> if a pro agrees this price</span>`;
+    return `<span>You receive: <b>${ksh(q.price)}</b></span><span>Customer pays ${ksh(q.total)} (incl. ${ksh(q.fee)} service fee)</span>`;
+  }
+
+  /* ---------- dashboards ---------- */
+  async function dashboard() {
+    const u = S.user;
+    const notes = await api.notifications().catch(() => []);
+    if (u.role === 'customer') return customerDash(await api.myJobs(), notes);
+    if (u.role === 'pro') return proDash(notes);
+    if (u.role === 'agent') return agentDash(notes);
+    return `<div class="panel"><p>This account has no dashboard here.</p></div>`;
+  }
+
+  function customerDash(jobs, notes) {
+    const u = S.user;
+    const active = jobs.filter(j => ['accepted', 'in_progress'].includes(j.status)).length;
+    const open = jobs.filter(j => ['open', 'negotiating'].includes(j.status)).length;
+    const done = jobs.filter(j => j.status === 'completed');
+    const spent = done.reduce((s, j) => s + Number(j.total || 0), 0);
+    return `
+      <section class="dash-head"><div><span class="eyebrow">Customer</span><h2>Hi, ${first(u.full_name)}</h2></div>
+        ${S.postOpen ? '' : '<button class="btn btn-primary" type="button" data-act="toggle-post">Post a job</button>'}</section>
+      <div class="stats">
+        <div class="stat"><small>Waiting for offers</small><strong>${open}</strong></div>
+        <div class="stat"><small>Booked</small><strong>${active}</strong></div>
+        <div class="stat"><small>Completed</small><strong>${done.length}</strong></div>
+        <div class="stat"><small>Total spent</small><strong>${ksh(spent)}</strong></div>
+      </div>
+      <div class="cols"><div class="stack">
+        ${S.postOpen ? postForm('customer', []) : ''}
+        <section class="panel" aria-labelledby="jobs-h"><h3 id="jobs-h">Your jobs</h3>${jobRows(jobs, { empty: 'You have not posted a job yet. Tap “Post a job” to get offers from local pros.' })}</section>
+      </div><div class="stack">${notesPanel(notes)}</div></div>`;
+  }
+
+  async function proDash(notes) {
+    const u = S.user;
+    const tab = S.tab || 'open';
+    const [open, mine, offered] = await Promise.all([api.openJobs(), api.myJobs(), api.myOfferJobIds()]);
+    const done = mine.filter(j => j.status === 'completed');
+    const earned = done.reduce((s, j) => s + Number(j.price || 0), 0);
+    const active = mine.filter(j => ['accepted', 'in_progress'].includes(j.status));
+    const tabs = [['open', `Open jobs (${open.length})`], ['mine', `My jobs (${mine.length})`], ['earnings', 'Earnings']];
+    let body;
+    if (tab === 'open') body = jobRows(open, { offered, empty: 'No open jobs right now. New jobs will appear here.' });
+    else if (tab === 'mine') body = jobRows(mine, { showCustomer: true, empty: 'Jobs you win appear here.' });
+    else body = done.length
+      ? `<div class="tbl-wrap"><table><thead><tr><th>Job</th><th>Paid</th><th class="num">You received</th></tr></thead><tbody>${done.map(j => `<tr><td>${esc(j.title)}</td><td>${j.paid_method === 'mpesa' ? 'M-Pesa' : 'Cash'}, ${when(j.paid_at)}</td><td class="num">${ksh(j.price)}</td></tr>`).join('')}</tbody></table></div>`
+      : '<p class="empty">Completed jobs and what you earned will be listed here.</p>';
+    return `
+      <section class="dash-head"><div><span class="eyebrow">Pro${u.trade ? ' · ' + esc(u.trade) : ''}</span><h2>Hi, ${first(u.full_name)}</h2></div></section>
+      <div class="stats">
+        <div class="stat"><small>Open jobs</small><strong>${open.length}</strong></div>
+        <div class="stat"><small>Booked</small><strong>${active.length}</strong></div>
+        <div class="stat"><small>Completed</small><strong>${done.length}</strong></div>
+        <div class="stat"><small>Earned</small><strong>${ksh(earned)}</strong></div>
+      </div>
+      <div class="cols"><div class="stack"><section class="panel">
+        <div class="tabs" role="tablist" aria-label="Jobs">${tabs.map(([k, l]) => `<button class="tab" role="tab" type="button" data-act="tab" data-v="${k}" aria-selected="${tab === k}">${l}</button>`).join('')}</div>
+        ${body}</section></div>
+        <div class="stack">${notesPanel(notes)}</div></div>`;
+  }
+
+  async function agentDash(notes) {
+    const u = S.user;
+    const [jobs, customers, shift] = await Promise.all([api.myJobs(), api.myCustomers(), api.currentShift()]);
+    const done = jobs.filter(j => j.status === 'completed');
+    const cancelled = jobs.filter(j => j.status === 'cancelled').length;
+    const rate = done.length + cancelled ? Math.round(done.length / (done.length + cancelled) * 100) + '%' : '—';
+    const served = new Set(done.map(j => j.customer_id)).size;
+    const earned = done.reduce((s, j) => s + Number(j.agent_share_amount || 0), 0);
+    const pending = jobs.filter(j => ['accepted', 'in_progress'].includes(j.status)).reduce((s, j) => s + Number(j.agent_share_amount || 0), 0);
+    const counts = {}; done.forEach(j => { counts[j.customer_name] = (counts[j.customer_name] || 0) + 1; });
+    const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+    return `
+      <section class="dash-head"><div><span class="eyebrow">Agent</span><h2>Hi, ${first(u.full_name)}</h2></div>
+        ${S.postOpen ? '' : '<button class="btn btn-primary" type="button" data-act="toggle-post">Post for a customer</button>'}</section>
+      <div class="stats">
+        <div class="stat"><small>Jobs completed</small><strong>${done.length}</strong></div>
+        <div class="stat"><small>Completion rate</small><strong>${rate}</strong></div>
+        <div class="stat"><small>Customers served</small><strong>${served}</strong></div>
+        <div class="stat"><small>Earned</small><strong>${ksh(earned)}</strong></div>
+      </div>
+      <div class="cols"><div class="stack">
+        ${S.postOpen ? postForm('agent', customers) : ''}
+        <section class="panel" aria-labelledby="ajobs-h"><h3 id="ajobs-h">Jobs you're handling</h3>${jobRows(jobs, { showCustomer: true, empty: 'Jobs you post for customers appear here.' })}</section>
+        <section class="panel"><h3>Earnings</h3>
+          <div class="lines"><div><span>Earned on completed jobs</span><span>${ksh(earned)}</span></div><div class="sub"><span>Due on booked jobs</span><span>${ksh(pending)}</span></div>
+          ${top ? `<div class="sub"><span>Most active customer</span><span>${esc(top[0])} (${top[1]})</span></div>` : ''}</div>
+          <div class="actions"><button class="btn btn-quiet btn-sm" type="button" data-act="withdraw" ${earned ? '' : 'disabled'}>Withdraw</button></div>
+        </section>
+      </div><div class="stack">
+        <section class="panel" aria-labelledby="shift-h"><h3 id="shift-h">Shift</h3>
+          <div class="shift-row"><span><span class="dot ${shift ? 'on' : ''}"></span> ${shift ? 'On shift since ' + when(shift.clock_in) : 'Off shift'}</span>
+          <button class="btn ${shift ? 'btn-quiet' : 'btn-primary'} btn-sm" type="button" data-act="shift">${shift ? 'Clock out' : 'Clock in'}</button></div></section>
+        <section class="panel" aria-labelledby="ref-h"><h3 id="ref-h">Your referral code</h3>
+          <div class="code-chip"><code id="ref-code">${esc(u.ref_code || '—')}</code><button class="btn btn-quiet btn-sm" type="button" data-act="copy-ref">Copy</button></div>
+          <p class="hint">Pros and customers who sign up with this code are linked to you.</p></section>
+        <section class="panel" aria-labelledby="cust-h"><h3 id="cust-h">Your customers (${customers.length})</h3>
+          ${customers.length ? `<ul class="people">${customers.map(c => `<li><span>${esc(c.full_name)}</span><span class="hint">${jobs.filter(j => j.customer_id === c.id).length} jobs</span></li>`).join('')}</ul>` : '<p class="hint">No linked customers yet.</p>'}</section>
+        ${notesPanel(notes)}
+      </div></div>`;
+  }
+
+  /* ---------- job detail ---------- */
+  async function jobView(id) {
+    const u = S.user;
+    const j = await api.getJob(id);
+    const hasAgent = !!j.agent_id;
+    const ownerId = j.agent_id || j.customer_id;
+    const isOwner = u.id === ownerId;
+    const isCustomer = u.id === j.customer_id;
+    const isPro = u.role === 'pro';
+    const isAssigned = u.id === j.pro_id;
+    const taking = ['open', 'negotiating'].includes(j.status);
+    const booked = ['accepted', 'in_progress'].includes(j.status);
+    const offers = (isOwner || isPro) ? await api.offersFor(id) : [];
+
+    const head = `
+      <button class="back" type="button" data-act="home">← Back to dashboard</button>
+      <section class="job-head"><div class="inline">${chip(j.status)}<span class="hint">Posted ${when(j.created_at)}</span></div>
+        <h2>${esc(j.title)}</h2>
+        <div class="meta"><span>${esc(j.service)}</span><span>${esc(j.location)}</span>
+          ${j.customer_name ? `<span>Customer <b>${esc(j.customer_name)}</b></span>` : ''}
+          ${j.agent_name ? `<span>Agent <b>${esc(j.agent_name)}</b></span>` : ''}
+          ${j.pro_name ? `<span>Pro <b>${esc(j.pro_name)}</b></span>` : ''}
+          ${j.budget && !j.price ? `<span>Budget <b>${ksh(j.budget)}</b></span>` : ''}</div>
+        ${j.description ? `<p class="desc">${esc(j.description)}</p>` : ''}</section>`;
+
+    const blocks = [];
+
+    if (j.price) {
+      const youPay = isCustomer || isOwner;
+      blocks.push(`<section class="panel" aria-labelledby="price-h"><h3 id="price-h">${j.status === 'completed' ? 'Receipt' : 'Agreed price'}</h3>
+        <div class="lines">
+          <div><span>Pro's price</span><span>${ksh(j.price)}</span></div>
+          ${youPay || !isAssigned ? `<div><span>Service fee (${pct(Number(j.fee_rate))})</span><span>${ksh(j.fee_amount)}</span></div>` : ''}
+          ${u.id === j.agent_id ? `<div class="sub"><span>↳ Your commission</span><span>${ksh(j.agent_share_amount)}</span></div>` : ''}
+          ${isAssigned && !youPay ? `<div class="total"><span>You receive</span><span>${ksh(j.price)}</span></div>` : `<div class="total"><span>${isCustomer ? (j.status === 'completed' ? 'You paid' : "You'll pay") : (j.status === 'completed' ? 'Customer paid' : 'Customer pays')}</span><span>${ksh(j.total)}</span></div>`}
+          ${j.status === 'completed' ? `<div class="sub"><span>Paid by ${j.paid_method === 'mpesa' ? 'M-Pesa' : 'cash'}${j.mpesa_receipt ? ' · ref ' + esc(j.mpesa_receipt) : ''}</span><span>${when(j.paid_at)}</span></div>` : ''}
+        </div></section>`);
+    }
+
+    // Offers: owner side
+    if (isOwner && taking) {
+      const live = offers.filter(o => o.status === 'pending');
+      blocks.push(`<section class="panel" aria-labelledby="offers-h"><h3 id="offers-h">Offers (${live.length})</h3>
+        ${live.length ? live.map(o => {
+          const q = quote(o.amount, hasAgent);
+          const theirs = o.from_role === 'pro';
+          return `<div class="offer ${theirs ? 'mine-turn' : ''}">
+            <div class="offer-top"><span><b>${esc(o.pro_name || 'Pro')}</b> ${theirs ? 'offered' : '· you countered'}</span><span class="amt">${ksh(o.amount)}</span></div>
+            <div class="offer-sub">Fee ${ksh(q.fee)} · ${isCustomer ? 'you pay' : 'customer pays'} <b>${ksh(q.total)}</b>${hasAgent ? ` · your commission ${ksh(q.agent)}` : ''}</div>
+            ${theirs ? `<div class="actions"><button class="btn btn-primary btn-sm" type="button" data-act="accept" data-id="${esc(o.id)}">Accept ${ksh(q.total)}</button>
+              <form class="inline" data-form="counter" data-id="${esc(o.id)}"><label class="sr-only" for="c-${esc(o.id)}">Counter amount</label><input id="c-${esc(o.id)}" name="amount" type="number" min="100" step="50" inputmode="numeric" placeholder="Your price" required><button class="btn btn-quiet btn-sm" type="submit">Counter</button></form></div>`
+              : '<p class="hint">Waiting for the pro to answer.</p>'}
+          </div>`;
+        }).join('') : '<p class="empty">No offers yet. Pros nearby have been notified.</p>'}
+        <div class="actions"><button class="btn btn-danger btn-sm" type="button" data-act="cancel">Cancel job</button></div></section>`);
+    } else if (isCustomer && hasAgent && taking) {
+      blocks.push(`<section class="panel"><h3>Offers</h3><p>Your agent ${esc(j.agent_name || '')} is collecting offers and agreeing the price for you. You'll be notified when a pro is booked.</p></section>`);
+    }
+
+    // Offers: pro side
+    if (isPro && taking) {
+      const mine = offers.filter(o => o.pro_id === u.id);
+      const pendingMine = mine.find(o => o.status === 'pending' && o.from_role === 'pro');
+      const counter = mine.find(o => o.status === 'pending' && o.from_role !== 'pro');
+      let inner;
+      if (counter) {
+        inner = `<div class="offer mine-turn"><div class="offer-top"><span><b>${counter.from_role === 'agent' ? 'Agent' : 'Customer'}</b> countered</span><span class="amt">${ksh(counter.amount)}</span></div>
+          <div class="actions"><button class="btn btn-primary btn-sm" type="button" data-act="accept" data-id="${esc(counter.id)}">Accept ${ksh(counter.amount)}</button>
+          <form class="inline" data-form="counter" data-id="${esc(counter.id)}"><label class="sr-only" for="pc">Counter amount</label><input id="pc" name="amount" type="number" min="100" step="50" inputmode="numeric" placeholder="Your price" required><button class="btn btn-quiet btn-sm" type="submit">Counter</button></form></div></div>`;
+      } else if (pendingMine) {
+        inner = `<div class="offer"><div class="offer-top"><span>Your offer</span><span class="amt">${ksh(pendingMine.amount)}</span></div><p class="hint">Waiting for ${hasAgent ? 'the agent' : 'the customer'} to answer.</p></div>`;
+      } else {
+        inner = `<form class="form" data-form="offer" novalidate>
+          <label for="of-amt">Your price (KSh)<input id="of-amt" name="amount" type="number" min="100" step="50" inputmode="numeric" value="${esc(j.budget || '')}" data-preview="offer" data-agent="${hasAgent ? 1 : 0}" required></label>
+          <div class="preview" data-preview-out="offer" aria-live="polite">${previewText('offer', j.budget, hasAgent) || 'Enter your price.'}</div>
+          <button class="btn btn-primary" type="submit">Send offer</button></form>`;
+      }
+      blocks.push(`<section class="panel" aria-labelledby="po-h"><h3 id="po-h">Make an offer</h3>${inner}</section>`);
+    }
+
+    // Booked: actions
+    if (booked) {
+      const acts = [];
+      if (isAssigned && j.status === 'accepted') acts.push(`<button class="btn btn-primary" type="button" data-act="start">Start work</button>`);
+      if (isCustomer || u.id === j.agent_id) {
+        acts.push(`<form class="inline" data-form="mpesa"><label class="sr-only" for="mp-phone">M-Pesa number</label><input id="mp-phone" name="phone" type="tel" inputmode="tel" value="${esc(isCustomer ? u.phone || '' : '')}" placeholder="07XX XXX XXX" required><button class="btn btn-primary" type="submit">Pay ${ksh(j.total)} with M-Pesa</button></form>`);
+      }
+      if (isCustomer || isAssigned || u.id === j.agent_id) acts.push(`<button class="btn btn-quiet" type="button" data-act="cash">${isAssigned ? 'Record cash payment' : 'Paid in cash'}</button>`);
+      if ((isCustomer || u.id === j.agent_id) && j.status === 'accepted') acts.push(`<button class="btn btn-danger btn-sm" type="button" data-act="cancel">Cancel job</button>`);
+      blocks.push(`<section class="panel" aria-labelledby="next-h"><h3 id="next-h">${j.status === 'accepted' ? 'Booked' : 'Work in progress'}</h3>
+        <p class="hint">${j.status === 'accepted' ? (isAssigned ? 'Tap “Start work” when you arrive.' : `${esc(j.pro_name || 'The pro')} is booked. Pay when the job is done.`) : 'When the work is done, pay to complete the job.'}</p>
+        <div class="actions">${acts.join('')}</div>
+        ${isAssigned ? `<p class="hint">On cash jobs, the ${ksh(j.fee_amount)} service fee is taken from your HandyHub wallet.</p>` : ''}</section>`);
+    }
+
+    if (j.status === 'completed' && isCustomer) {
+      blocks.push(j.rating
+        ? `<section class="panel"><h3>Your rating</h3><p class="stars" aria-label="${j.rating} out of 5">${'★'.repeat(j.rating)}${'☆'.repeat(5 - j.rating)}</p></section>`
+        : `<section class="panel" aria-labelledby="rate-h"><h3 id="rate-h">How did ${esc(first(j.pro_name))} do?</h3><div class="stars" role="group" aria-label="Rate from 1 to 5">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-act="rate" data-v="${n}" aria-label="${n} star${n > 1 ? 's' : ''}">★</button>`).join('')}</div></section>`);
+    } else if (j.status === 'completed' && j.rating) {
+      blocks.push(`<section class="panel"><h3>Customer rating</h3><p>${'★'.repeat(j.rating)}${'☆'.repeat(5 - j.rating)} (${j.rating}/5)</p></section>`);
+    }
+    if (j.status === 'cancelled') blocks.push(`<section class="panel"><p>This job was cancelled.</p></section>`);
+    if (!blocks.length) blocks.push(`<section class="panel"><p class="hint">Nothing for you to do on this job right now.</p></section>`);
+
+    return head + `<div class="stack" style="max-width:760px">${blocks.join('')}</div>`;
+  }
+
+  /* ---------- actions ---------- */
+  function goApp() { if (location.hash === '#app') route(); else location.hash = 'app'; }
+
+  async function run(fn, okMsg, btn) {
+    if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; }
+    try { await fn(); if (okMsg) toast(okMsg); await renderApp(); }
+    catch (e) { toast(e.message || 'Something went wrong. Try again.', true); if (btn && btn.isConnected) { btn.disabled = false; btn.textContent = btn.dataset.label; } }
+  }
+  const amountOf = form => { const v = Math.round(Number(form.amount.value)); if (!v || v < 100) { toast('Enter an amount of at least KSh 100.', true); return null; } return v; };
+
+  appEl.addEventListener('click', async e => {
+    const el = e.target.closest('[data-act]'); if (!el) return;
+    const act = el.dataset.act, v = el.dataset.v;
+    if (act === 'auth-tab') { e.preventDefault(); S.authTab = v; S.authError = ''; S.flash = ''; renderAuth(); return; }
+    if (act === 'demo') {
+      try { S.user = await api.signIn(v, 'demo1234'); S.jobId = null; S.tab = null; goApp(); }
+      catch (err) { toast(err.message, true); }
+      return;
+    }
+    if (act === 'signout') { await api.signOut(); S.user = null; S.jobId = null; S.tab = null; S.postOpen = false; S.authTab = 'in'; location.hash = 'signin'; updateNav(); renderAuth(); return; }
+    if (act === 'home') { S.jobId = null; renderApp(); window.scrollTo(0, 0); return; }
+    if (act === 'open-job') { S.jobId = el.dataset.id; S.postOpen = false; renderApp(); window.scrollTo(0, 0); return; }
+    if (act === 'tab') { S.tab = v; renderApp(); return; }
+    if (act === 'toggle-post') { S.postOpen = !S.postOpen; await renderApp(); if (S.postOpen) document.getElementById('pj-title')?.focus(); return; }
+    if (act === 'reset') { if (api.resetDemo) { await api.resetDemo(); S.user = await api.session(); if (!S.user) { location.hash = 'signin'; return; } S.jobId = null; toast('Demo data reset.'); renderApp(); } return; }
+    if (act === 'read-all') return run(() => api.markRead(), null);
+    if (act === 'shift') return run(async () => { const on = await api.toggleShift(); toast(on ? 'Clocked in.' : 'Clocked out.'); }, null, el);
+    if (act === 'copy-ref') {
+      const code = S.user.ref_code || '';
+      try { await navigator.clipboard.writeText(code); toast('Referral code copied.'); }
+      catch (err) { const r = document.createRange(); r.selectNodeContents(document.getElementById('ref-code')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Code selected. Copy it from here.'); }
+      return;
+    }
+    if (act === 'withdraw') { toast('Withdrawals to M-Pesa are coming soon. Your earnings are safe in your ledger.'); return; }
+    if (act === 'accept') return run(() => api.acceptOffer(el.dataset.id), 'Offer accepted. The job is booked.', el);
+    if (act === 'start') return run(() => api.setStatus(S.jobId, 'in_progress'), 'Job started.', el);
+    if (act === 'cancel') {
+      if (el.dataset.confirm !== '1') { el.dataset.confirm = '1'; el.textContent = 'Tap again to cancel the job'; setTimeout(() => { if (el.isConnected) { el.dataset.confirm = ''; el.textContent = 'Cancel job'; } }, 4000); return; }
+      return run(() => api.setStatus(S.jobId, 'cancelled'), 'Job cancelled.', el);
+    }
+    if (act === 'cash') return run(() => api.payCash(S.jobId), 'Cash payment recorded. Job completed.', el);
+    if (act === 'rate') return run(() => api.rate(S.jobId, Number(v)), 'Thanks for rating.', el);
+  });
+
+  appEl.addEventListener('change', e => {
+    if (e.target.name === 'role' && e.target.type === 'radio') {
+      S.signupRole = e.target.value;
+      const t = appEl.querySelector('[data-pro-only]'); if (t) t.hidden = S.signupRole !== 'pro';
+    }
+  });
+
+  appEl.addEventListener('input', e => {
+    const k = e.target.dataset.preview; if (!k) return;
+    const out = appEl.querySelector(`[data-preview-out="${k}"]`);
+    out.innerHTML = previewText(k, Number(e.target.value), e.target.dataset.agent === '1') || (k === 'offer' ? 'Enter your price.' : 'Enter a budget to preview the fee.');
+  });
+
+  appEl.addEventListener('submit', async e => {
+    const f = e.target.closest('[data-form]'); if (!f) return;
+    e.preventDefault();
+    const kind = f.dataset.form, btn = f.querySelector('[type=submit]');
+    const val = n => (f.elements[n] ? String(f.elements[n].value).trim() : '');
+
+    if (kind === 'signin') {
+      if (!val('email') || !val('password')) { S.authError = 'Enter your email and password.'; return renderAuth(); }
+      btn.disabled = true;
+      try { S.user = await api.signIn(val('email'), f.elements.password.value); S.authError = ''; S.jobId = null; goApp(); }
+      catch (err) { S.authError = err.message; renderAuth(); }
+      return;
+    }
+    if (kind === 'signup') {
+      const d = { role: (f.querySelector('[name=role]:checked') || {}).value || 'customer', name: val('name'), phone: val('phone'), trade: val('trade'), email: val('email'), password: f.elements.password.value, referral: val('referral') };
+      S.signupRole = d.role;
+      const phoneOk = /^(\+?254|0)[17]\d{8}$/.test(d.phone.replace(/\s+/g, ''));
+      const problem = !d.name ? 'Enter your full name.' : !phoneOk ? 'Enter a Kenyan M-Pesa number, like 0712 345 678.' : !/^\S+@\S+\.\S+$/.test(d.email) ? 'Enter a valid email address.' : d.password.length < 8 ? 'Use a password of at least 8 characters.' : '';
+      if (problem) { S.authError = problem; renderAuth(); const keep = appEl.querySelector('[data-form=signup]'); Object.entries(d).forEach(([k, x]) => { if (keep.elements[k] && k !== 'role' && k !== 'password') keep.elements[k].value = x; }); return; }
+      btn.disabled = true;
+      try {
+        const r = await api.signUp(d);
+        S.authError = '';
+        if (r && r.needsConfirm) { S.authTab = 'in'; S.flash = 'Check your email to confirm your account, then sign in.'; renderAuth(); return; }
+        S.user = r; S.jobId = null; toast('Welcome to HandyHub!'); goApp();
+      } catch (err) { S.authError = err.message; renderAuth(); }
+      return;
+    }
+    if (kind === 'post') {
+      const d = { title: val('title'), service: val('service'), location: val('location'), budget: Math.round(Number(val('budget'))) || null, description: val('description'), customer_id: val('customer_id') || null };
+      if (!d.title || !d.location) { toast('Add what needs doing and where.', true); return; }
+      return run(async () => { const id = await api.createJob(d); S.postOpen = false; if (id) S.jobId = id; }, 'Job posted. Pros nearby have been notified.', btn);
+    }
+    if (kind === 'offer') { const a = amountOf(f); if (a) return run(() => api.makeOffer(S.jobId, a), 'Offer sent.', btn); return; }
+    if (kind === 'counter') { const a = amountOf(f); if (a) return run(() => api.counterOffer(f.dataset.id, a), 'Counter-offer sent.', btn); return; }
+    if (kind === 'mpesa') {
+      const phone = val('phone');
+      if (!/^(\+?254|0)[17]\d{8}$/.test(phone.replace(/\s+/g, ''))) { toast('Enter a Kenyan M-Pesa number, like 0712 345 678.', true); return; }
+      btn.textContent = 'Check your phone and enter your M-Pesa PIN…';
+      return run(() => api.payMpesa(S.jobId, phone), 'Payment received. Job completed.', btn);
+    }
+  });
+
+  /* Links on the marketing page that start sign-up with a role chosen */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-signup-role]'); if (!a) return;
+    S.signupRole = a.dataset.signupRole; S.authTab = 'up'; S.authError = '';
+  });
+
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
+
+</body></html>
