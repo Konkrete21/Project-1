@@ -1,10 +1,18 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="HandyHub connects customers with trusted local pros for plumbing, electrical, cleaning and more. Agree a price in the app and pay by M-Pesa or cash.">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<script>
+/* Theme: saved choice, else the device setting. */
+(function(){var t;try{t=localStorage.getItem('hh-theme')}catch(e){}
+if(t!=='dark'&&t!=='light'){try{t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){t='light'}}
+document.documentElement.setAttribute('data-theme',t)})();
+window.hhThemeSwitch=function(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+return '<button class="tswitch" type="button" role="switch" data-theme-toggle aria-checked="'+d+'" aria-label="Dark theme" title="Switch light / dark"><span class="tsw-ic" aria-hidden="true">☀</span><span class="tsw-track" aria-hidden="true"><span class="tsw-knob"></span></span><span class="tsw-ic" aria-hidden="true">☾</span></button>'};
+</script>
 <title>HandyHub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -448,13 +456,36 @@ tfoot td{font-weight:700;background:var(--paper)}
 </style>
 <style>
 /* ===== Editorial brutalism override (preview) ===== */
-:root,:root[data-theme]{
+:root,:root[data-theme="light"]{
   --paper:#F3F0E8; --sheet:#FFFDF8; --ink:#0B0B0B; --muted:#4A4943; --line:#BDB7A8;
   --brand:#0B0B0B; --brand-ink:#F3F0E8; --hivis:#FFD23F; --hivis-ink:#0B0B0B; --soft:#ECE6D6;
   --display:"Fraunces",Georgia,"Times New Roman",serif;
   --body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:0; --ok:#1E7A45; --warn:#9A5B00; --bad:#C0221A; --info:#1F4FB0; --shade:rgba(11,11,11,.05); color-scheme:light}
-#landing{--line:#0B0B0B}
+#landing{--line:var(--ink)}
+:root[data-theme="dark"]{
+  --paper:#121211; --sheet:#1B1B19; --ink:#F3F0E8; --muted:#B3AEA1; --line:#3D3C37;
+  --brand:#F3F0E8; --brand-ink:#121211; --hivis:#FFD23F; --hivis-ink:#0B0B0B; --soft:#262520;
+  --ok:#5CCB93; --warn:#E8A94A; --bad:#F2867E; --info:#7DB3F0; --shade:rgba(255,255,255,.05); color-scheme:dark}
+/* text that sits on yellow stays black in both themes */
+.mark,.step.done,.step.done strong,.ribbon,.card .ic,.cta,.seg input:checked + span,.seg input:checked + span em,.role-chip{color:var(--hivis-ink)!important}
+.step.done p,.step.done::before{color:rgba(11,11,11,.75)!important}
+.cta{--ink:var(--hivis-ink)}
+.cta .btn-hivis{background:var(--hivis-ink);color:var(--hivis)}
+.code-box span{color:var(--hivis-ink);background:#FFFDF8}
+:root[data-theme="dark"] .alog-tag,:root[data-theme="dark"] .ap-tile{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.18)}
+:root[data-theme="dark"] .ap-bar{background:rgba(0,0,0,.15)}
+:root[data-theme="dark"] .ap-bar i{background:var(--brand-ink)}
+/* theme switch */
+.tswitch{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:6px 4px;font:700 .95rem/1 var(--body);color:var(--ink)}
+.tswitch:focus-visible{outline:3px solid var(--hivis);outline-offset:3px}
+.tsw-track{position:relative;width:44px;height:24px;border:2.5px solid var(--ink);background:var(--sheet);box-sizing:border-box;display:block}
+.tsw-knob{position:absolute;top:2px;left:2px;width:15px;height:15px;background:var(--ink);transition:transform .15s}
+.tswitch[aria-checked="true"] .tsw-track{background:var(--hivis)}
+.tswitch[aria-checked="true"] .tsw-knob{transform:translateX(20px);background:var(--hivis-ink)}
+.tsw-ic{font-size:.9rem;opacity:.45}
+.tswitch[aria-checked="false"] .tsw-ic:first-child,.tswitch[aria-checked="true"] .tsw-ic:last-child{opacity:1}
+@media (max-width:560px){.tsw-ic{display:none}}
 #landing *,#app *{border-radius:0!important}
 #app .dot,#app .av,#app .oj-badge,#app .bell,#app .bell b,#app .dstrip i{border-radius:50%!important}
 .nav-links a.btn,.nav-links a.btn:hover{color:var(--paper)}
@@ -566,6 +597,7 @@ footer{border-top:3px solid var(--ink)}
       <a href="#pricing">Pricing</a>
       <a href="#agents">Agents</a>
       <a href="#faq">FAQ</a>
+      <span data-theme-slot></span>
       <a class="btn btn-primary" href="#signin" data-nav-account>Sign in</a>
     </nav>
   </div>
@@ -919,6 +951,22 @@ footer{border-top:3px solid var(--ink)}
   });
   select(tabs[0]);
 })();
+</script>
+<script>
+{
+  const root = document.documentElement;
+  const slot = document.querySelector('[data-theme-slot]');
+  if (slot) slot.outerHTML = window.hhThemeSwitch();
+  const sync = () => { const d = root.getAttribute('data-theme') === 'dark'; document.querySelectorAll('[data-theme-toggle]').forEach(b => b.setAttribute('aria-checked', d)); };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-theme-toggle]'); if (!b) return;
+    const t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', t);
+    try { localStorage.setItem('hh-theme', t); } catch (err) { /* storage blocked */ }
+    sync();
+  });
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -1323,6 +1371,7 @@ const HANDYHUB_CONFIG = {
     appEl.innerHTML = `
       <div class="wrap auth-wrap">
         <a class="logo" href="#top" aria-label="Back to the HandyHub website">${logoSvg(34)} HandyHub</a>
+        <div style="display:flex;justify-content:flex-end;width:100%;max-width:460px">${window.hhThemeSwitch()}</div>
         <div class="panel auth">
           <div class="tabs" role="tablist" aria-label="Account">
             <button class="tab" role="tab" type="button" data-act="auth-tab" data-v="in" aria-selected="${S.authTab === 'in'}">Sign in</button>
@@ -1366,7 +1415,7 @@ const HANDYHUB_CONFIG = {
         </aside>
         <main class="alog-form">
           <div class="alog-card">
-            <span class="badge">Staff only</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="badge">Staff only</span>${window.hhThemeSwitch()}</div>
             <h3>Admin sign-in</h3>
             <p class="hint">Customers, pros and agents: <a href="#signin">sign in here</a> instead.</p>
             <form class="form" data-form="adminsignin" novalidate>
@@ -1394,7 +1443,7 @@ const HANDYHUB_CONFIG = {
     return `<header class="app-bar"><div class="wrap">
       <a class="logo" href="#top" aria-label="HandyHub website">${logoSvg(28)} HandyHub</a>
       <div class="who">
-        <span class="nm">${esc(u.full_name)}</span><span class="role-chip">${esc(u.role)}</span>
+        ${window.hhThemeSwitch()}<span class="nm">${esc(u.full_name)}</span><span class="role-chip">${esc(u.role)}</span>
         <button class="btn btn-quiet btn-sm" type="button" data-act="signout" data-v="${esc(u.role)}">Sign out</button>
       </div></div></header>`;
   }
