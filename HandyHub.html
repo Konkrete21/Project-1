@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="en">
 <head>
@@ -234,6 +233,8 @@ footer a:hover{color:var(--ink)}
 .btn-sm{padding:8px 14px;font-size:.85rem}
 .btn-quiet{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn-danger{background:transparent;color:var(--bad);border-color:currentColor}
+.btn-reset{background:#D32F2F;color:#fff;border-color:#D32F2F}
+.btn-reset:hover{background:#B71C1C;border-color:#B71C1C}
 .btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
 @media (max-width:560px){.who .nm{display:none}}
 
@@ -341,6 +342,109 @@ footer a:hover{color:var(--ink)}
 .toast.bad{background:var(--bad);color:#fff}
 .loading{color:var(--muted);padding:40px 0;text-align:center}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* ---------- Admin overview display (Joblings-style layout) ---------- */
+.jb{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:stretch}
+.jb .panel{border-radius:16px;align-content:start}
+.jb h3{font-size:1.15rem}.jb .panel > div > .hint{margin-top:2px}
+.jb-ov{grid-column:span 6}.jb-day{grid-column:span 6}.jb-ins{grid-column:span 4}.jb-sum{grid-column:span 4}.jb-rec{grid-column:span 4;grid-row:span 2}.jb-open{grid-column:span 8}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--paper);border-radius:12px;padding:14px 16px;display:grid;gap:14px}
+.tile-top{display:flex;justify-content:space-between;align-items:flex-start}.tile strong{font:800 1.9rem/1 var(--display)}.tile > span{font-size:.85rem;color:var(--muted)}
+.tile-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center}.tile-ic svg{width:18px;height:18px}
+.ic-a{background:#F3E3F7;color:#9B4DB5}.ic-b{background:#E4E7FA;color:#4F5BC4}.ic-c{background:#DDF1DA;color:#2F8A3B}.ic-d{background:#FBE1DF;color:#C8473D}
+.dstrip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.dstrip button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:4px;padding:8px 0;border-radius:999px;position:relative}
+.dstrip small{font:.7rem var(--mono);color:var(--muted)}.dstrip b{font:600 .9rem var(--mono)}
+.dstrip button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}.dstrip button[aria-pressed="true"] small{color:inherit;opacity:.85}
+.dstrip button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.dstrip i{width:5px;height:5px;border-radius:50%;background:var(--hivis);position:absolute;bottom:3px}
+.dcards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dcard{display:grid;gap:3px;font-size:.86rem;align-content:start}.dcard b{font:600 .82rem var(--mono)}.dcard small{color:var(--muted)}
+.dtag{all:unset;cursor:pointer;justify-self:start;margin-top:6px;font:500 .74rem var(--mono);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+span.dtag{cursor:default}
+.wbars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:210px;align-items:end}
+.wb{display:grid;grid-template-rows:1fr auto;height:100%;gap:6px;justify-items:center}.wb small{font:.68rem var(--mono);color:var(--muted)}
+.wb-cols{display:flex;gap:4px;align-items:flex-end;height:100%}.wb-cols span{width:12px;border-radius:4px 4px 0 0;min-height:2px}
+.wb-cols .c1{background:#BFE3B8}.wb-cols .c2{background:var(--brand)}
+.jb .key{display:flex;gap:6px;align-items:center;font-size:.8rem;color:var(--muted)}.jb .key i{display:inline-block;margin-left:8px}
+.jb .key .k1{background:#BFE3B8!important;width:10px!important;height:10px!important;border-radius:3px!important}.jb .key .k2{background:var(--brand)!important;width:10px!important;height:10px!important;border-radius:3px!important}
+.ring{width:120px;height:120px;justify-self:center}.ring circle{fill:none;stroke-width:12}.ring .r0{stroke:#DDF1DA}.ring .r1{stroke:var(--brand);stroke-linecap:round;transform:rotate(-90deg);transform-origin:55px 55px}
+.ring text{font:800 22px var(--display);fill:var(--ink)}
+.sum-key{display:flex;justify-content:center;gap:16px;font-size:.82rem;color:var(--muted)}.sum-key i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}.sum-key .k1{background:#DDF1DA}.sum-key .k2{background:var(--brand)}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.plist button{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px;border-radius:10px}
+.plist button:hover{background:var(--paper)}.plist button:focus-visible{outline:2px solid var(--brand)}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 .8rem var(--body)}
+.pn{font-weight:600;font-size:.9rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pn small{display:block;font-weight:400;color:var(--muted);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{font:600 .7rem var(--body);padding:5px 10px;border-radius:999px;white-space:nowrap;background:var(--paper);color:var(--muted)}
+.p-ok{background:#DDF1DA;color:#2F7A33}.p-neg{background:#EFE3FA;color:#7E4BB0}.p-info{background:#E1EAFB;color:#3D5DB8}.p-bad{background:#FBE1DF;color:#B8433A}
+.oj{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px}
+.oj-top{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center}
+.oj-badge{width:36px;height:36px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font:800 1rem var(--display)}
+.oj-t b{display:block;font-size:.95rem}.oj-t small{color:var(--muted);font-size:.8rem}
+.oj-link{all:unset;cursor:pointer;font:600 .85rem var(--body);white-space:nowrap}.oj-link:hover{color:var(--brand)}
+.oj-meta{display:flex;gap:24px;flex-wrap:wrap;font-size:.84rem;color:var(--muted)}
+.oj-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.oj-foot b{color:var(--brand);font-size:.9rem}
+.oj-date{background:var(--brand);color:var(--brand-ink);font:600 .78rem var(--body);padding:7px 14px;border-radius:999px}
+/* console chrome: top bar + icon sidebar */
+.adm-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;min-width:0;background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.adm-search{flex:1 1 240px;display:flex;align-items:center;gap:8px;background:var(--paper);border-radius:999px;padding:0 14px;min-width:0}
+.adm-search svg{width:16px;height:16px;flex:none;color:var(--muted)}
+.adm-search input{all:unset;flex:1;min-width:0;padding:10px 0;font:16px var(--body)}
+.bell{all:unset;cursor:pointer;position:relative;width:40px;height:40px;display:grid;place-items:center;border-radius:50%}.bell:hover{background:var(--paper)}
+.bell svg{width:20px;height:20px}.bell b{position:absolute;top:4px;right:4px;min-width:16px;height:16px;border-radius:999px;background:#E0483D;color:#fff;font:700 .62rem/16px var(--body);text-align:center;padding:0 3px}
+.adm-side button{border:1px solid var(--line);margin-bottom:4px}.adm-side button[aria-current="page"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.adm-side .slbl{display:flex;align-items:center;gap:10px;font:500 .9rem var(--body);text-transform:none;letter-spacing:0;color:inherit}.adm-side .slbl svg{width:17px;height:17px;flex:none}
+.adm-side button[aria-current="page"] .n{color:inherit}
+@media (max-width:1100px){.jb-ov,.jb-day{grid-column:span 12}.jb-ins{grid-column:span 7}.jb-sum{grid-column:span 5}.jb-rec{grid-column:span 12;grid-row:auto}.jb-open{grid-column:span 12}}
+@media (max-width:640px){.jb-ins,.jb-sum{grid-column:span 12}.dcards{grid-template-columns:1fr}.adm-search{flex:1 1 100%;order:0}.adm-top .bell{order:1}.adm-top .adm-tools{order:2;flex:1;justify-content:flex-start}.wb-cols span{width:8px}}
+/* ---------- Staff login: two-column interface ---------- */
+.alog{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:var(--paper)}
+.alog-brand{background:var(--brand);color:var(--brand-ink);padding:clamp(28px,4vw,56px);display:grid;grid-template-rows:auto 1fr auto;gap:32px}
+.alog-brand .logo{color:var(--brand-ink)}
+.alog-copy{align-self:center;display:grid;gap:14px;max-width:460px}
+.alog-tag{justify-self:start;font:600 .78rem var(--body);background:rgba(255,255,255,.14);padding:6px 12px;border-radius:999px}
+.alog-copy h2{font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.02;color:var(--brand-ink)}
+.alog-copy p{opacity:.85;font-size:1rem;max-width:40ch}
+.alog-preview{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px}
+.ap-tile{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px;display:grid;gap:6px}
+.ap-tile b{font:500 .78rem var(--body);opacity:.85}.ap-tile strong{font:800 1.7rem/1 var(--display)}
+.ap-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.2);overflow:hidden;display:block}.ap-bar i{display:block;height:100%;background:var(--hivis);border-radius:999px}
+.ap-row{grid-column:span 2;display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--sheet);color:var(--ink);border-radius:12px;padding:8px 12px;font-size:.86rem}
+.ap-row .av{width:32px;height:32px;font-size:.72rem;background:#DDF1DA;color:#2F7A33}
+.ap-row em{font:600 .7rem var(--body);font-style:normal;background:#DDF1DA;color:#2F7A33;padding:4px 9px;border-radius:999px}.ap-row em.o{background:#EFE3FA;color:#7E4BB0}
+.alog-form{display:grid;place-items:center;padding:clamp(24px,4vw,56px)}
+.alog-card{width:100%;max-width:400px;display:grid;gap:14px}
+.alog-card .badge{display:inline-flex;font:700 .7rem var(--body);color:var(--hivis-ink);background:var(--hivis);padding:6px 10px;border-radius:999px;justify-self:start}
+.alog-card h3{font-size:2rem}
+.alog-card .form{gap:14px}
+.pw{position:relative;display:block}.pw input{width:100%;padding-right:72px}
+.pw-t{all:unset;cursor:pointer;position:absolute;right:12px;top:50%;transform:translateY(-50%);font:600 .8rem var(--body);color:var(--brand);padding:6px}
+.alog-demo{border:1px dashed var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px;justify-items:start}
+@media (max-width:860px){.alog{grid-template-columns:1fr}.alog-brand{grid-template-rows:auto;gap:20px}.alog-preview{display:none}.alog-copy h2{font-size:1.8rem}}
+/* ---------- Admin console: reports column + staff login ---------- */
+.adm{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
+.adm-side{position:sticky;top:84px;background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:4px}
+.adm-side h4{font:600 .68rem var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:6px 10px 6px}
+.adm-side button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:10px;font:600 .92rem var(--body);color:var(--ink)}
+.adm-side button:hover{background:var(--shade)}
+.adm-side button[aria-current="page"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.adm-side button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.adm-side .n{font:500 .75rem var(--mono);opacity:.7}
+.adm-main{display:grid;gap:22px;min-width:0}
+.dash-head > .adm-tools,.adm-tools{display:flex;flex-direction:row;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.adm-tools > *{flex:0 0 auto}
+.adm-tools select{width:auto;min-width:0;font:500 .9rem var(--body);padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--sheet);color:var(--ink)}
+.bars{display:grid;gap:10px}
+.bars .b{display:grid;grid-template-columns:140px minmax(0,1fr) 110px;gap:12px;align-items:center;font-size:.9rem}
+.bars .track{display:block;height:12px;border-radius:999px;background:var(--shade);overflow:hidden}
+.bars .fill{display:block;height:100%;background:var(--brand);border-radius:999px}
+.bars .v{font-family:var(--mono);text-align:right}
+tfoot td{font-weight:700;background:var(--paper)}
+.stats.six{grid-template-columns:repeat(4,minmax(0,1fr))}
+.admin-login .panel{border-top:6px solid var(--hivis)}
+.admin-login .badge{display:inline-flex;gap:6px;align-items:center;font:700 .7rem var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--hivis-ink);background:var(--hivis);padding:6px 10px;border-radius:999px;justify-self:start}
+@media (max-width:880px){.adm{grid-template-columns:1fr}.adm-side{position:static;grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto}.adm-side h4{display:none}.bars .b{grid-template-columns:100px minmax(0,1fr) 90px}}
 </style>
 </head>
 <body>
@@ -665,7 +769,7 @@ footer a:hover{color:var(--ink)}
       <svg width="26" height="26" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="var(--brand)"/><path d="M9 8v18M25 8v18M9 17h16" stroke="var(--brand-ink)" stroke-width="3.4" stroke-linecap="round"/><circle cx="25" cy="8" r="3.2" fill="var(--hivis)"/></svg>
       HandyHub
     </a>
-    <nav aria-label="Footer"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#agents">Agents</a><a href="#faq">FAQ</a><a href="#signin" data-nav-account>Sign in</a></nav>
+    <nav aria-label="Footer"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#agents">Agents</a><a href="#faq">FAQ</a><a href="#signin" data-nav-account>Sign in</a><a href="#admin">Staff login</a></nav>
     <span>© 2026 HandyHub · Nairobi, Kenya</span>
   </div>
 </footer>
@@ -757,11 +861,28 @@ const HANDYHUB_CONFIG = {
 
   /* ---------- demo backend (browser only) ---------- */
   function DemoBackend() {
-    const KEY = 'handyhub-demo-v1';
+    const KEY = 'handyhub-demo-v2';
     let mem = null;
     const rid = () => Math.random().toString(36).slice(2, 10);
     const ago = h => new Date(Date.now() - h * 3600e3).toISOString();
 
+    // Past completed jobs so reports and the dashboard have a history to show
+    function history() {
+      const H = [['Unblock bathroom drain', 'Plumbing', 'Kilimani', 'u-cust', 'u-pro', null, 1800, 'mpesa', 5],
+        ['Rewire kitchen sockets', 'Electrical', 'Westlands', 'u-cust2', 'u-pro2', 'u-agent', 7500, 'mpesa', 4],
+        ['Fix shower mixer', 'Plumbing', 'Lavington', 'u-cust', 'u-pro', 'u-agent', 2600, 'cash', 5],
+        ['Install security lights', 'Electrical', 'Karen', 'u-cust2', 'u-pro2', null, 12000, 'mpesa', 5],
+        ['Replace toilet cistern', 'Plumbing', 'Kileleshwa', 'u-cust', 'u-pro', null, 4200, 'mpesa', 4],
+        ['Mount TV and conceal cables', 'Electrical', 'Kilimani', 'u-cust', 'u-pro2', 'u-agent', 3500, 'cash', 5],
+        ['Change water heater', 'Plumbing', 'Westlands', 'u-cust2', 'u-pro', 'u-agent', 9800, 'mpesa', 5],
+        ['Fix tripping breaker', 'Electrical', 'Kilimani', 'u-cust', 'u-pro2', null, 1500, 'cash', 4],
+        ['Install kitchen sink', 'Plumbing', 'Karen', 'u-cust2', 'u-pro', null, 6500, 'mpesa', 5],
+        ['Solar panel wiring check', 'Electrical', 'Lavington', 'u-cust2', 'u-pro2', 'u-agent', 15000, 'mpesa', 5]];
+      return H.map(([title, service, location, c, p, a, price, m, r], i) => {
+        const q = quote(price, !!a), h = 24 * (3 + i * 2.6);
+        return { id: 'h' + i, customer_id: c, agent_id: a, pro_id: p, title, service, location, budget: Math.round(price * 0.9 / 50) * 50, description: '', status: 'completed', price: q.price, fee_rate: q.rate, fee_amount: q.fee, agent_share_amount: q.agent, total: q.total, paid_method: m, mpesa_receipt: m === 'mpesa' ? 'SK' + (48213 + i * 977) + 'QX' : null, paid_at: ago(h - 20), rating: r, created_at: ago(h) };
+      });
+    }
     function seed() {
       const q2 = quote(3200, true), q3 = quote(6000, true);
       return {
@@ -771,20 +892,25 @@ const HANDYHUB_CONFIG = {
           { id: 'u-cust2', email: 'brian@demo.ke', password: 'demo1234', name: 'Brian Mutua', phone: '0733000111', role: 'customer', referred_by: 'u-agent' },
           { id: 'u-pro', email: 'pro@demo.ke', password: 'demo1234', name: 'Otieno Kamau', phone: '0722111222', role: 'pro', trade: 'Plumbing' },
           { id: 'u-pro2', email: 'mary@demo.ke', password: 'demo1234', name: 'Mary Wanjiku', phone: '0711222333', role: 'pro', trade: 'Electrical' },
-          { id: 'u-agent', email: 'agent@demo.ke', password: 'demo1234', name: 'Wanjiru Mwangi', phone: '0700123456', role: 'agent', ref_code: 'AGT-7K2Q' }
+          { id: 'u-agent', email: 'agent@demo.ke', password: 'demo1234', name: 'Wanjiru Mwangi', phone: '0700123456', role: 'agent', ref_code: 'AGT-7K2Q' },
+          { id: 'u-admin', email: 'admin@demo.ke', password: 'admin1234', name: 'HandyHub Admin', phone: '0700000000', role: 'admin' }
         ],
         jobs: [
           { id: 'j1', customer_id: 'u-cust', agent_id: null, pro_id: null, title: 'Fix a leaking kitchen tap', service: 'Plumbing', location: 'Kilimani', budget: 1500, description: 'Tap drips constantly and the handle is loose.', status: 'negotiating', created_at: ago(5) },
           { id: 'j2', customer_id: 'u-cust', agent_id: 'u-agent', pro_id: 'u-pro', title: 'Replace bathroom geyser element', service: 'Plumbing', location: 'Kilimani', budget: 2800, description: 'Geyser stopped heating. Element probably burnt.', status: 'accepted', price: 3200, fee_rate: q2.rate, fee_amount: q2.fee, agent_share_amount: q2.agent, total: q2.total, created_at: ago(30) },
           { id: 'j3', customer_id: 'u-cust2', agent_id: 'u-agent', pro_id: 'u-pro2', title: 'Deep clean a 2-bedroom flat', service: 'House cleaning', location: 'Westlands', budget: 6000, description: 'Move-out clean including kitchen and windows.', status: 'completed', price: 6000, fee_rate: q3.rate, fee_amount: q3.fee, agent_share_amount: q3.agent, total: q3.total, paid_method: 'cash', paid_at: ago(50), rating: 5, created_at: ago(80) },
-          { id: 'j4', customer_id: 'u-cust2', agent_id: null, pro_id: null, title: 'Install two ceiling lights', service: 'Electrical', location: 'Westlands', budget: 2500, description: 'Wiring is already in place, need fittings mounted and connected.', status: 'open', created_at: ago(2) }
+          { id: 'j4', customer_id: 'u-cust2', agent_id: null, pro_id: null, title: 'Install two ceiling lights', service: 'Electrical', location: 'Westlands', budget: 2500, description: 'Wiring is already in place, need fittings mounted and connected.', status: 'open', created_at: ago(2) },
+          ...history()
         ],
         offers: [
           { id: 'o1', job_id: 'j1', pro_id: 'u-pro', amount: 1800, from_role: 'pro', status: 'pending', created_at: ago(4) },
           { id: 'o2', job_id: 'j1', pro_id: 'u-pro2', amount: 1700, from_role: 'pro', status: 'pending', created_at: ago(3) },
           { id: 'o3', job_id: 'j2', pro_id: 'u-pro', amount: 3200, from_role: 'pro', status: 'accepted', created_at: ago(29) }
         ],
-        shifts: [],
+        shifts: [
+          { id: 's1', agent_id: 'u-agent', clock_in: ago(76), clock_out: ago(70) },
+          { id: 's2', agent_id: 'u-agent', clock_in: ago(52), clock_out: ago(44) }
+        ],
         notes: [
           { id: 'n1', user_id: 'u-cust', body: 'Mary Wanjiku offered KSh 1,700 on "Fix a leaking kitchen tap".', job_id: 'j1', read: false, created_at: ago(3) },
           { id: 'n2', user_id: 'u-pro', body: 'Your offer of KSh 3,200 on "Replace bathroom geyser element" was accepted.', job_id: 'j2', read: false, created_at: ago(28) }
@@ -823,6 +949,7 @@ const HANDYHUB_CONFIG = {
         db().session = u.id; save(); return pub(u);
       },
       async signUp(d) {
+        if (!['customer', 'pro', 'agent'].includes(d.role)) throw new Error('Choose customer, pro or agent.');
         if (db().users.some(u => u.email.toLowerCase() === d.email.trim().toLowerCase())) throw new Error('An account with that email already exists. Sign in instead.');
         let ref = null;
         if (d.referral) {
@@ -926,7 +1053,16 @@ const HANDYHUB_CONFIG = {
       },
       async notifications() { const m = need(); return db().notes.filter(n => n.user_id === m.id).slice(0, 8); },
       async markRead() { const m = need(); db().notes.forEach(n => { if (n.user_id === m.id) n.read = true; }); save(); },
-      async resetDemo() { mem = seed(); save(); }
+      async resetDemo() { mem = seed(); save(); },
+      // Admin reports: everything, read-only. Only an admin session gets it.
+      async adminData() {
+        const m = need(); if (m.role !== 'admin') throw new Error('Admins only.');
+        const d = db();
+        return {
+          users: d.users.map(u => ({ id: u.id, full_name: u.name, email: u.email, role: u.role, trade: u.trade, ref_code: u.ref_code, referred_by: u.referred_by, created_at: u.created_at || null })),
+          jobs: d.jobs.map(named), offers: d.offers.map(o => ({ ...o })), shifts: d.shifts.map(x => ({ ...x }))
+        };
+      }
     };
   }
 
@@ -944,6 +1080,7 @@ const HANDYHUB_CONFIG = {
       const p = ok(await sb.from('profiles').select('*').eq('id', session.user.id).single());
       const priv = (await sb.from('profile_private').select('phone').eq('user_id', session.user.id).maybeSingle()).data;
       me = { ...p, phone: priv?.phone || '' };
+      if (p.is_admin) me.role = 'admin'; // new profiles.is_admin column (see SQL)
       return me;
     }
     return {
@@ -990,7 +1127,18 @@ const HANDYHUB_CONFIG = {
       async currentShift() { return ok(await sb.from('agent_shifts').select('*').eq('agent_id', me.id).is('clock_out', null).maybeSingle()); },
       toggleShift: () => rpc('toggle_shift', {}),
       async notifications() { return ok(await sb.from('notifications').select('*').eq('user_id', me.id).order('created_at', { ascending: false }).limit(8)); },
-      async markRead() { await sb.from('notifications').update({ read: true }).eq('user_id', me.id).eq('read', false); }
+      async markRead() { await sb.from('notifications').update({ read: true }).eq('user_id', me.id).eq('read', false); },
+      // Admin reports. RLS policies using is_admin() let only admins read every row.
+      async adminData() {
+        if (!me || me.role !== 'admin') throw new Error('Admins only.');
+        const [users, jobs, offers, shifts] = await Promise.all([
+          sb.from('profiles').select('id, full_name, role, trade, ref_code, referred_by, created_at').order('full_name'),
+          sb.from('jobs').select(jobSel).order('created_at', { ascending: false }),
+          sb.from('job_offers').select('*'),
+          sb.from('agent_shifts').select('*').order('clock_in', { ascending: false })
+        ]);
+        return { users: ok(users), jobs: ok(jobs).map(named), offers: ok(offers), shifts: ok(shifts) };
+      }
     };
   }
 
@@ -998,7 +1146,8 @@ const HANDYHUB_CONFIG = {
   const api = live ? SupabaseBackend(HANDYHUB_CONFIG.supabaseUrl, HANDYHUB_CONFIG.supabaseAnonKey) : DemoBackend();
 
   /* ---------- UI state ---------- */
-  const S = { user: null, jobId: null, tab: null, postOpen: false, authTab: 'in', signupRole: 'customer', authError: '', flash: '' };
+  const S = { user: null, jobId: null, tab: null, postOpen: false, authTab: 'in', signupRole: 'customer', authError: '', flash: '',
+    report: 'overview', range: '30', jobStatus: 'all', adminError: '', day: null, q: '' };
   const landing = document.getElementById('landing');
   const appEl = document.getElementById('app');
 
@@ -1012,14 +1161,17 @@ const HANDYHUB_CONFIG = {
   /* ---------- routing ---------- */
   async function route() {
     const h = location.hash.slice(1);
-    const inApp = h === 'signin' || h === 'app';
+    const inApp = h === 'signin' || h === 'app' || h === 'admin';
     landing.hidden = inApp; appEl.hidden = !inApp;
     if (inApp) {
       if (!S.user) { try { S.user = await api.session(); } catch (e) { S.user = null; } }
       if (S.user) {
         if (h === 'signin') { location.hash = 'app'; return; }
-        await renderApp();
-      } else renderAuth();
+        if (h === 'admin' && S.user.role !== 'admin') { await api.signOut(); S.user = null; S.adminError = 'Signed out. Sign in with a staff account.'; renderAdminLogin(); }
+        else if (h === 'admin') { location.hash = 'app'; return; }
+        else await renderApp();
+      } else if (h === 'admin') renderAdminLogin();
+      else renderAuth();
       window.scrollTo(0, 0);
     }
     updateNav();
@@ -1090,6 +1242,45 @@ const HANDYHUB_CONFIG = {
     const f = appEl.querySelector('form input:not([type=radio])'); if (f) f.focus({ preventScroll: true });
   }
 
+  /* ---------- staff (admin) login interface ---------- */
+  function renderAdminLogin() {
+    appEl.innerHTML = `
+      <div class="alog">
+        <aside class="alog-brand">
+          <a class="logo" href="#top" aria-label="Back to the HandyHub website">${logoSvg(34)} HandyHub</a>
+          <div class="alog-copy">
+            <span class="alog-tag">Operations console</span>
+            <h2>Every job, payment and agent in one place.</h2>
+            <p>Staff sign in here to see live activity, revenue and team performance across HandyHub.</p>
+          </div>
+          <div class="alog-preview" aria-hidden="true">
+            <div class="ap-tile"><b>Jobs posted</b><strong>14</strong><span class="ap-bar"><i style="width:82%"></i></span></div>
+            <div class="ap-tile"><b>Completed</b><strong>79%</strong><span class="ap-bar"><i style="width:79%"></i></span></div>
+            <div class="ap-row"><span class="av">AO</span><span>Fix shower mixer</span><em>Completed</em></div>
+            <div class="ap-row"><span class="av">BM</span><span>Install ceiling lights</span><em class="o">Open</em></div>
+          </div>
+        </aside>
+        <main class="alog-form">
+          <div class="alog-card">
+            <span class="badge">Staff only</span>
+            <h3>Admin sign-in</h3>
+            <p class="hint">Customers, pros and agents: <a href="#signin">sign in here</a> instead.</p>
+            <form class="form" data-form="adminsignin" novalidate>
+              <label for="ad-email">Staff email<input id="ad-email" name="email" type="email" autocomplete="username" placeholder="you@handyhub.co.ke" required></label>
+              <label for="ad-pass">Password
+                <span class="pw"><input id="ad-pass" name="password" type="password" autocomplete="current-password" required><button type="button" class="pw-t" data-act="pw-toggle" aria-label="Show password" aria-pressed="false">Show</button></span></label>
+              ${S.adminError ? `<p class="err" role="alert">${esc(S.adminError)}</p>` : ''}
+              <button class="btn btn-primary" type="submit">Sign in to admin</button>
+            </form>
+            ${api.mode === 'demo' ? `<div class="alog-demo"><p class="hint">Demo admin: <code>admin@demo.ke</code> / <code>admin1234</code></p>
+              <button class="btn btn-quiet btn-sm" type="button" data-act="demo-admin">Sign in as demo admin</button></div>` : ''}
+            <a class="back" href="#top">← Back to the website</a>
+          </div>
+        </main>
+      </div>`;
+    appEl.querySelector('#ad-email')?.focus({ preventScroll: true });
+  }
+
   /* ---------- app shell ---------- */
   function logoSvg(s) {
     return `<svg width="${s}" height="${s}" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="var(--brand)"/><path d="M9 8v18M25 8v18M9 17h16" stroke="var(--brand-ink)" stroke-width="3.4" stroke-linecap="round"/><circle cx="25" cy="8" r="3.2" fill="var(--hivis)"/></svg>`;
@@ -1100,7 +1291,7 @@ const HANDYHUB_CONFIG = {
       <a class="logo" href="#top" aria-label="HandyHub website">${logoSvg(28)} HandyHub</a>
       <div class="who">
         <span class="nm">${esc(u.full_name)}</span><span class="role-chip">${esc(u.role)}</span>
-        <button class="btn btn-quiet btn-sm" type="button" data-act="signout">Sign out</button>
+        <button class="btn btn-quiet btn-sm" type="button" data-act="signout" data-v="${esc(u.role)}">Sign out</button>
       </div></div></header>`;
   }
 
@@ -1145,7 +1336,7 @@ const HANDYHUB_CONFIG = {
         <label for="pj-budget">Budget (KSh)<input id="pj-budget" name="budget" type="number" min="100" step="50" inputmode="numeric" placeholder="e.g. 2000" data-preview="budget" data-agent="${agent ? 1 : 0}"></label>
         <div class="preview" data-preview-out="budget" aria-live="polite">${agent ? 'Enter a budget to preview your commission.' : 'Enter a budget to preview the service fee.'}</div>
         <label for="pj-desc">Details<textarea id="pj-desc" name="description" maxlength="600" placeholder="Describe the problem, access, timing…"></textarea></label>
-        <div class="actions"><button class="btn btn-primary" type="submit">Post job</button><button class="btn btn-quiet" type="button" data-act="toggle-post">Cancel</button></div>
+        <div class="actions"><button class="btn btn-primary" type="submit">Post job</button><button class="btn btn-quiet" type="button" data-act="toggle-post">Cancel</button>${agent ? '' : '<button class="btn btn-reset" type="reset">Reset</button>'}</div>
       </form></section>`;
   }
 
@@ -1165,6 +1356,7 @@ const HANDYHUB_CONFIG = {
     if (u.role === 'customer') return customerDash(await api.myJobs(), notes);
     if (u.role === 'pro') return proDash(notes);
     if (u.role === 'agent') return agentDash(notes);
+    if (u.role === 'admin') return adminDash();
     return `<div class="panel"><p>This account has no dashboard here.</p></div>`;
   }
 
@@ -1257,6 +1449,254 @@ const HANDYHUB_CONFIG = {
         ${notesPanel(notes)}
       </div></div>`;
   }
+
+  /* ---------- admin console: operations reports ---------- */
+  const RICON = {
+    overview: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', jobs: '<path d="M4 7h16v12H4z M9 7V4h6v3"/>', revenue: '<path d="M12 3v18 M17 7H9.5a3 3 0 000 6h5a3 3 0 010 6H6"/>',
+    pros: '<path d="M14 6l4 4-8 8H6v-4z M13 7l4 4"/>', agents: '<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>', customers: '<circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c.8-3 3-4.5 6-4.5s5.2 1.5 6 4.5 M15 15c2.6 0 4.6 1.2 5.5 4"/>',
+    offers: '<path d="M4 5h16v10H9l-5 4z"/>', shifts: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', users: '<path d="M4 6h16 M4 12h16 M4 18h16"/>'
+  };
+  const svgI = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</g></svg>`;
+  const REPORTS = [
+    ['overview', 'Dashboard'], ['jobs', 'Jobs'], ['revenue', 'Revenue & fees'], ['pros', 'Pros'],
+    ['agents', 'Agents'], ['customers', 'Customers'], ['offers', 'Offers & negotiation'], ['shifts', 'Agent shifts'], ['users', 'Users']
+  ];
+  const RANGES = [['7', 'Last 7 days'], ['30', 'Last 30 days'], ['90', 'Last 90 days'], ['all', 'All time']];
+  let CSV = null; // { name, head, rows } for the table on screen
+
+  const inRange = iso => { if (S.range === 'all') return true; if (!iso) return false; return Date.now() - new Date(iso).getTime() <= Number(S.range) * 864e5; };
+  const sum = (a, f) => a.reduce((t, x) => t + Number(f(x) || 0), 0);
+  const avg = a => a.length ? a.reduce((t, x) => t + x, 0) / a.length : 0;
+  const hours = sh => ((sh.clock_out ? new Date(sh.clock_out) : new Date()) - new Date(sh.clock_in)) / 36e5;
+  const day = iso => iso ? new Date(iso).toLocaleDateString('en-KE', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  const net = j => Number(j.fee_amount || 0) - Number(j.agent_share_amount || 0);
+
+  // Builds a table and remembers it for "Copy for Excel". cols: [label, getter, kind] where kind 'ksh' | 'num' | undefined
+  function reportTable(name, cols, rows, foot) {
+    CSV = { name, head: cols.map(c => c[0]), rows: rows.map(r => cols.map(c => { const v = c[1](r); return c[2] === 'ksh' ? Math.round(Number(v) || 0) : v; })) };
+    if (!rows.length) return '<p class="empty">No records in this period.</p>';
+    const cell = (c, r) => { const v = c[1](r); return c[2] === 'ksh' ? `<td class="num">${ksh(v)}</td>` : c[2] === 'num' ? `<td class="num">${esc(v)}</td>` : c[2] === 'html' ? `<td>${v}</td>` : `<td>${esc(v)}</td>`; };
+    return `<div class="tbl-wrap"><table>
+      <thead><tr>${cols.map(c => `<th${c[2] === 'ksh' || c[2] === 'num' ? ' class="num"' : ''}>${esc(c[0])}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(r => `<tr>${cols.map(c => cell(c, r)).join('')}</tr>`).join('')}</tbody>
+      ${foot ? `<tfoot><tr>${cols.map((c, i) => { const v = foot[i]; return v == null ? '<td></td>' : c[2] === 'ksh' ? `<td class="num">${ksh(v)}</td>` : `<td${c[2] === 'num' ? ' class="num"' : ''}>${esc(v)}</td>`; }).join('')}</tr></tfoot>` : ''}
+    </table></div>`;
+  }
+  function bars(items, fmt) {
+    const max = Math.max(1, ...items.map(i => i[1]));
+    return items.length ? `<div class="bars">${items.map(([k, v]) => `<div class="b"><span>${esc(k)}</span><span class="track"><span class="fill" style="width:${Math.round(v / max * 100)}%"></span></span><span class="v">${fmt ? fmt(v) : v}</span></div>`).join('')}</div>` : '<p class="empty">No data in this period.</p>';
+  }
+  // Copies the report as tab-separated text: pastes straight into Excel / Google Sheets columns.
+  async function copyReport() {
+    if (!CSV || !CSV.rows.length) { toast('Nothing to copy on this report.', true); return; }
+    const clean = v => String(v ?? '').replace(/<[^>]+>/g, '').replace(/[\t\n]+/g, ' ');
+    const text = [CSV.head, ...CSV.rows].map(r => r.map(clean).join('\t')).join('\n');
+    try { await navigator.clipboard.writeText(text); toast('Report copied. Paste it into Excel or Google Sheets.'); }
+    catch (e) {
+      const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (x) { /* blocked */ } ta.remove();
+      toast(ok ? 'Report copied. Paste it into Excel or Google Sheets.' : 'Copy was blocked by the browser.', !ok);
+    }
+  }
+
+  async function adminDash() {
+    const all = await api.adminData();
+    const users = all.users, uname = id => users.find(u => u.id === id)?.full_name || '—';
+    const jobs = all.jobs.filter(j => inRange(j.created_at));
+    const offers = all.offers.filter(o => inRange(o.created_at));
+    const shifts = all.shifts.filter(x => inRange(x.clock_in));
+    const done = jobs.filter(j => j.status === 'completed');
+    const cancelled = jobs.filter(j => j.status === 'cancelled');
+    const byRole = r => users.filter(u => u.role === r);
+    const rep = S.report;
+    CSV = null;
+
+    const counts = { overview: '', jobs: jobs.length, revenue: done.length, pros: byRole('pro').length, agents: byRole('agent').length, customers: byRole('customer').length, offers: offers.length, shifts: shifts.length, users: users.length };
+    const side = `<nav class="adm-side" aria-label="Reports"><h4>Reports</h4>${REPORTS.map(([k, l]) =>
+      `<button type="button" data-act="report" data-v="${k}" ${rep === k ? 'aria-current="page"' : ''}><span class="slbl">${svgI(RICON[k])}${l}</span><span class="n">${counts[k]}</span></button>`).join('')}</nav>`;
+
+    const tools = `<div class="adm-tools">
+      <label class="sr-only" for="f-range">Period</label>
+      <select id="f-range" data-filter="range">${RANGES.map(([k, l]) => `<option value="${k}" ${S.range === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      ${rep === 'jobs' ? `<label class="sr-only" for="f-status">Status</label><select id="f-status" data-filter="status"><option value="all">All statuses</option>${Object.entries(STATUS).map(([k, l]) => `<option value="${k}" ${S.jobStatus === k ? 'selected' : ''}>${l}</option>`).join('')}</select>` : ''}
+      ${rep !== 'overview' ? '<button class="btn btn-quiet btn-sm" type="button" data-act="csv">Copy for Excel</button>' : ''}
+    </div>`;
+
+    let body = '';
+    if (rep === 'overview') {
+      const DAY = 864e5, now = new Date();
+      const dkey = d => { const x = new Date(d); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+      const today = dkey(now); if (!S.day) S.day = today;
+      const paidAll = all.jobs.filter(j => j.status === 'completed' && j.paid_at);
+      const paidNow = paidAll.filter(j => inRange(j.paid_at));
+      const ICONS = {
+        post: '<path d="M4 5h16v14H4z M8 9h8 M8 13h5"/>', book: '<path d="M5 4h14v16H5z M9 4v4 M15 4v4 M5 10h14"/>',
+        done: '<path d="M5 12l4 4 10-10"/>', cancel: '<path d="M6 6l12 12 M18 6L6 18"/>'
+      };
+      const ico = (k, cls) => `<span class="tile-ic ${cls}"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</g></svg></span>`;
+      const booked = jobs.filter(j => ['accepted', 'in_progress'].includes(j.status)).length;
+      const tile = (n, label, k, cls) => `<div class="tile"><div class="tile-top"><strong>${n}</strong>${ico(k, cls)}</div><span>${label}</span></div>`;
+
+      // Day strip: the last 9 days, tap one to see its activity
+      const days = Array.from({ length: 9 }, (_, i) => new Date(now.getTime() - (8 - i) * DAY));
+      const dayEvents = [
+        ...all.jobs.map(j => ({ t: j.created_at, title: `New job: ${j.title}`, sub: `${j.customer_name || 'Customer'} · ${j.service}`, tag: j.location, id: j.id })),
+        ...paidAll.map(j => ({ t: j.paid_at, title: `Paid: ${j.title}`, sub: `${j.pro_name || 'Pro'} · ${ksh(j.total)}`, tag: j.paid_method === 'mpesa' ? 'M-Pesa ' + (j.mpesa_receipt || '') : 'Cash payment', id: j.id })),
+        ...all.shifts.map(x => ({ t: x.clock_in, title: `${uname(x.agent_id)} clocked in`, sub: x.clock_out ? `Out ${when(x.clock_out).split(', ')[1]} · ${hours(x).toFixed(1)} h` : 'On shift now', tag: 'Agent shift' }))
+      ].filter(e => e.t && dkey(e.t) === S.day).sort((a, b) => String(a.t).localeCompare(String(b.t)));
+      const tm = iso => new Date(iso).toLocaleTimeString('en-KE', { hour: '2-digit', minute: '2-digit' });
+      const strip = `<div class="dstrip" role="group" aria-label="Choose a day">${days.map(d => { const k = dkey(d); const has = all.jobs.some(j => dkey(j.created_at) === k) || paidAll.some(j => dkey(j.paid_at) === k);
+        return `<button type="button" data-act="day" data-v="${k}" ${S.day === k ? 'aria-pressed="true"' : ''}><small>${d.toLocaleDateString('en-KE', { weekday: 'short' }).slice(0, 2)}</small><b>${d.getDate()}</b>${has ? '<i></i>' : ''}</button>`; }).join('')}</div>`;
+      const dayCards = dayEvents.length ? `<div class="dcards">${dayEvents.slice(0, 4).map(e => `<div class="dcard"><b>${tm(e.t)}</b><span>${esc(e.title)}</span><small>${esc(e.sub)}</small>${e.id ? `<button type="button" class="dtag" data-act="open-job" data-id="${esc(e.id)}">${esc(e.tag)} →</button>` : `<span class="dtag">${esc(e.tag)}</span>`}</div>`).join('')}</div>${dayEvents.length > 4 ? `<p class="hint">+${dayEvents.length - 4} more on this day</p>` : ''}` : '<p class="empty">Nothing happened on this day.</p>';
+      const dayTitle = S.day === today ? "Today's activity" : 'Activity on ' + new Date(S.day + 'T12:00').toLocaleDateString('en-KE', { day: 'numeric', month: 'short' });
+
+      // Weekday insights: posted vs completed
+      const WD = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+      const wd = iso => (new Date(iso).getDay() + 6) % 7;
+      const posted = Array(7).fill(0), compl = Array(7).fill(0);
+      jobs.forEach(j => posted[wd(j.created_at)]++); paidNow.forEach(j => compl[wd(j.paid_at)]++);
+      const wmax = Math.max(1, ...posted, ...compl);
+      const insights = `<div class="wbars">${WD.map((d, i) => `<div class="wb"><div class="wb-cols"><span class="c1" style="height:${posted[i] / wmax * 100}%" title="${d}: ${posted[i]} posted"></span><span class="c2" style="height:${compl[i] / wmax * 100}%" title="${d}: ${compl[i]} completed"></span></div><small>${d.slice(0, 3)}</small></div>`).join('')}</div>`;
+
+      // Job summary ring
+      const openN = jobs.filter(j => ['open', 'negotiating', 'accepted', 'in_progress'].includes(j.status)).length;
+      const closedN = done.length + cancelled.length;
+      const pctDone = jobs.length ? Math.round(done.length / jobs.length * 100) : 0;
+      const RR = 44, CC = 2 * Math.PI * RR;
+      const ring = `<svg class="ring" viewBox="0 0 110 110" role="img" aria-label="${pctDone}% of jobs completed"><circle cx="55" cy="55" r="${RR}" class="r0"/><circle cx="55" cy="55" r="${RR}" class="r1" stroke-dasharray="${CC * pctDone / 100} ${CC}"/><text x="55" y="60" text-anchor="middle">${pctDone}%</text></svg>`;
+
+      // Recent activities: people + status pills
+      const PILL = { completed: 'p-ok', accepted: 'p-info', in_progress: 'p-info', negotiating: 'p-neg', open: 'p-neg', cancelled: 'p-bad' };
+      const initials = n => String(n || '?').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+      const hue = n => [...String(n)].reduce((h, c) => h + c.charCodeAt(0), 0) % 360;
+      const recent = all.jobs.map(j => ({ j, t: j.paid_at && j.paid_at > j.created_at ? j.paid_at : j.created_at })).filter(r => inRange(r.t)).sort((a, b) => String(b.t).localeCompare(String(a.t))).slice(0, 7);
+      const people = recent.length ? `<ul class="plist">${recent.map(({ j }) => `<li><button type="button" data-act="open-job" data-id="${esc(j.id)}"><span class="av" style="background:hsl(${hue(j.customer_name)} 45% 88%);color:hsl(${hue(j.customer_name)} 45% 28%)">${esc(initials(j.customer_name))}</span><span class="pn">${esc(j.customer_name || 'Customer')}<small>${esc(j.title)}</small></span><span class="pill ${PILL[j.status] || ''}">${esc(STATUS[j.status] || j.status)}</span></button></li>`).join('')}</ul>` : '<p class="empty">No recent activity.</p>';
+
+      // Open jobs highlight
+      const openJobs = all.jobs.filter(j => ['open', 'negotiating'].includes(j.status)).sort(byNew).slice(0, 2);
+      const highlight = openJobs.length ? openJobs.map(j => { const n = all.offers.filter(o => o.job_id === j.id && o.from_role === 'pro').length; return `
+        <div class="oj"><div class="oj-top"><span class="oj-badge">${esc(j.service[0])}</span><span class="oj-t"><b>${esc(j.title)}</b><small>${esc(j.customer_name || '')} · ${esc(j.service)}</small></span>
+          <button type="button" class="oj-link" data-act="open-job" data-id="${esc(j.id)}">${n} offer${n === 1 ? '' : 's'} →</button></div>
+          <div class="oj-meta"><span>📍 ${esc(j.location)}</span><span>${STATUS[j.status]}</span></div>
+          <div class="oj-foot"><b>${j.budget ? 'Budget ' + ksh(j.budget) : 'No budget given'}</b><span class="oj-date">${day(j.created_at)}</span></div></div>`; }).join('') : '<p class="empty">No open jobs right now.</p>';
+
+      body = `
+        <div class="jb">
+          <section class="panel jb-ov"><div><h3>Operations overview</h3><p class="hint">Jobs across HandyHub in this period</p></div>
+            <div class="tiles">${tile(jobs.length, 'Jobs posted', 'post', 'ic-a')}${tile(booked, 'Booked', 'book', 'ic-b')}${tile(done.length, 'Completed', 'done', 'ic-c')}${tile(cancelled.length, 'Cancelled', 'cancel', 'ic-d')}</div></section>
+          <section class="panel jb-day"><div><h3>${dayTitle}</h3><p class="hint">Jobs posted, payments and agent shifts on the chosen day</p></div>${strip}${dayCards}</section>
+          <section class="panel jb-ins"><div class="panel-head"><h3>Job insights</h3><span class="key"><i class="k1"></i>Posted <i class="k2"></i>Completed</span></div>${insights}</section>
+          <section class="panel jb-sum"><h3>Job summary</h3>${ring}
+            <div class="sum-key"><span><i class="k1"></i>Open ${openN}</span><span><i class="k2"></i>Closed ${closedN}</span></div>
+            <div class="lines"><div><span>Paid value</span><span>${ksh(sum(paidNow, j => j.total))}</span></div><div class="sub"><span>HandyHub net</span><span>${ksh(sum(paidNow, net))}</span></div></div></section>
+          <section class="panel jb-rec"><div><h3>Recent activities</h3><p class="hint">Latest jobs and where they stand</p></div>${people}</section>
+          <section class="panel jb-open"><div><h3>Open jobs highlight</h3><p class="hint">Newest jobs still collecting offers</p></div>${highlight}</section>
+        </div>`;
+    }
+    else if (rep === 'jobs') {
+      const qq = S.q.toLowerCase();
+      const list = (S.jobStatus === 'all' ? jobs : jobs.filter(j => j.status === S.jobStatus))
+        .filter(j => !qq || [j.title, j.service, j.location, j.customer_name, j.pro_name, j.agent_name, j.mpesa_receipt].some(x => String(x || '').toLowerCase().includes(qq)));
+      body = `<section class="panel"><div class="panel-head"><h3>Jobs (${list.length})</h3>${S.q ? `<span class="hint">Matching “${esc(S.q)}” · <button class="back" type="button" data-act="clear-q" style="display:inline">Clear search</button></span>` : ''}</div>${reportTable('jobs', [
+        ['Posted', j => day(j.created_at)], ['Job', j => j.title], ['Service', j => j.service], ['Location', j => j.location],
+        ['Customer', j => j.customer_name || '—'], ['Agent', j => j.agent_name || '—'], ['Pro', j => j.pro_name || '—'],
+        ['Status', j => STATUS[j.status] || j.status], ['Budget', j => j.budget, 'ksh'], ['Price', j => j.price, 'ksh'],
+        ['Fee', j => j.fee_amount, 'ksh'], ['Total', j => j.total, 'ksh'], ['Paid via', j => j.paid_method ? (j.paid_method === 'mpesa' ? 'M-Pesa' : 'Cash') : '—'],
+        ['M-Pesa ref', j => j.mpesa_receipt || '—'], ['Rating', j => j.rating || '—', 'num']
+      ], list, [null, 'Total', null, null, null, null, null, null, sum(list, j => j.budget), sum(list, j => j.price), sum(list, j => j.fee_amount), sum(list, j => j.total), null, null, null])}</section>`;
+    }
+    else if (rep === 'revenue') {
+      const group = key => { const m = {}; done.forEach(j => { const k = key(j); (m[k] = m[k] || []).push(j); }); return Object.entries(m).map(([k, a]) => ({ k, a })).sort((x, y) => sum(y.a, j => j.total) - sum(x.a, j => j.total)); };
+      const cols = label => [[label, g => g.k], ['Jobs', g => g.a.length, 'num'], ['Pro payouts', g => sum(g.a, j => j.price), 'ksh'], ['Service fees', g => sum(g.a, j => j.fee_amount), 'ksh'], ['Agent share', g => sum(g.a, j => j.agent_share_amount), 'ksh'], ['HandyHub net', g => sum(g.a, net), 'ksh'], ['Customer paid', g => sum(g.a, j => j.total), 'ksh']];
+      const foot = ['Total', done.length, sum(done, j => j.price), sum(done, j => j.fee_amount), sum(done, j => j.agent_share_amount), sum(done, net), sum(done, j => j.total)];
+      const byMethod = reportTable('revenue-by-method', cols('Payment method'), group(j => j.paid_method === 'mpesa' ? 'M-Pesa' : 'Cash'), foot);
+      const byService = reportTable('revenue-by-service', cols('Service'), group(j => j.service), foot); // export = by service
+      body = `<section class="panel"><h3>By payment method</h3>${byMethod}</section>
+        <section class="panel"><div class="panel-head"><h3>By service</h3><span class="hint">Copy for Excel copies this table</span></div>${byService}</section>
+        <p class="hint">Cash jobs: the service fee is recovered from the pro's HandyHub wallet. M-Pesa jobs: the fee is collected at payment.</p>`;
+    }
+    else if (rep === 'pros') {
+      const rows = byRole('pro').map(p => {
+        const mine = jobs.filter(j => j.pro_id === p.id), comp = mine.filter(j => j.status === 'completed');
+        const sent = offers.filter(o => o.pro_id === p.id && o.from_role === 'pro');
+        const offeredJobs = new Set(sent.map(o => o.job_id)).size;
+        const r = comp.filter(j => j.rating).map(j => Number(j.rating));
+        return { p, sent: sent.length, won: mine.length, comp: comp.length, earned: sum(comp, j => j.price), fees: sum(comp.filter(j => j.paid_method === 'cash'), j => j.fee_amount), win: offeredJobs ? Math.round(mine.length / offeredJobs * 100) + '%' : '—', rating: r.length ? avg(r).toFixed(1) : '—' };
+      }).sort((a, b) => b.earned - a.earned);
+      body = `<section class="panel"><h3>Pro performance</h3>${reportTable('pros', [
+        ['Pro', r => r.p.full_name], ['Trade', r => r.p.trade || '—'], ['Offers sent', r => r.sent, 'num'], ['Jobs won', r => r.won, 'num'],
+        ['Win rate', r => r.win, 'num'], ['Completed', r => r.comp, 'num'], ['Earned', r => r.earned, 'ksh'], ['Fees owed (cash)', r => r.fees, 'ksh'], ['Avg rating', r => r.rating, 'num']
+      ], rows, ['Total', null, sum(rows, r => r.sent), sum(rows, r => r.won), null, sum(rows, r => r.comp), sum(rows, r => r.earned), sum(rows, r => r.fees), null])}</section>`;
+    }
+    else if (rep === 'agents') {
+      const rows = byRole('agent').map(a => {
+        const mine = jobs.filter(j => j.agent_id === a.id), comp = mine.filter(j => j.status === 'completed'), canc = mine.filter(j => j.status === 'cancelled');
+        const sh = shifts.filter(x => x.agent_id === a.id);
+        return { a, cust: users.filter(u => u.referred_by === a.id && u.role === 'customer').length, posted: mine.length, comp: comp.length,
+          rate: comp.length + canc.length ? Math.round(comp.length / (comp.length + canc.length) * 100) + '%' : '—',
+          earned: sum(comp, j => j.agent_share_amount), due: sum(mine.filter(j => ['accepted', 'in_progress'].includes(j.status)), j => j.agent_share_amount),
+          hrs: sum(sh, hours), on: all.shifts.some(x => x.agent_id === a.id && !x.clock_out) };
+      }).sort((x, y) => y.earned - x.earned);
+      body = `<section class="panel"><h3>Agent performance</h3>${reportTable('agents', [
+        ['Agent', r => r.a.full_name], ['Code', r => r.a.ref_code || '—'], ['Linked customers', r => r.cust, 'num'], ['Jobs posted', r => r.posted, 'num'],
+        ['Completed', r => r.comp, 'num'], ['Completion', r => r.rate, 'num'], ['Commission earned', r => r.earned, 'ksh'], ['Commission due', r => r.due, 'ksh'],
+        ['Shift hours', r => r.hrs.toFixed(1), 'num'], ['Now', r => r.on ? 'On shift' : 'Off']
+      ], rows, ['Total', null, sum(rows, r => r.cust), sum(rows, r => r.posted), sum(rows, r => r.comp), null, sum(rows, r => r.earned), sum(rows, r => r.due), sum(rows, r => r.hrs).toFixed(1), null])}</section>`;
+    }
+    else if (rep === 'customers') {
+      const rows = byRole('customer').map(c => {
+        const mine = jobs.filter(j => j.customer_id === c.id), comp = mine.filter(j => j.status === 'completed');
+        return { c, posted: mine.length, open: mine.filter(j => ['open', 'negotiating'].includes(j.status)).length, comp: comp.length, spent: sum(comp, j => j.total), agent: c.referred_by ? uname(c.referred_by) : '—' };
+      }).sort((a, b) => b.spent - a.spent);
+      body = `<section class="panel"><h3>Customer activity</h3>${reportTable('customers', [
+        ['Customer', r => r.c.full_name], ['Agent', r => r.agent], ['Jobs posted', r => r.posted, 'num'], ['Open', r => r.open, 'num'], ['Completed', r => r.comp, 'num'], ['Total spent', r => r.spent, 'ksh']
+      ], rows, ['Total', null, sum(rows, r => r.posted), sum(rows, r => r.open), sum(rows, r => r.comp), sum(rows, r => r.spent)])}</section>`;
+    }
+    else if (rep === 'offers') {
+      const rows = jobs.filter(j => offers.some(o => o.job_id === j.id)).map(j => {
+        const os = offers.filter(o => o.job_id === j.id);
+        const firstOffer = os.filter(o => o.from_role === 'pro').sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)))[0];
+        return { j, n: os.length, pros: new Set(os.map(o => o.pro_id)).size, counters: os.filter(o => o.from_role !== 'pro').length,
+          first: firstOffer ? firstOffer.amount : null, gap: j.price && j.budget ? Math.round((j.price - j.budget) / j.budget * 100) + '%' : '—' };
+      });
+      const accepted = offers.filter(o => o.status === 'accepted').length;
+      body = `<div class="stats">
+          <div class="stat"><small>Offers made</small><strong>${offers.length}</strong></div>
+          <div class="stat"><small>Avg offers per job</small><strong>${rows.length ? avg(rows.map(r => r.n)).toFixed(1) : '—'}</strong></div>
+          <div class="stat"><small>Counter-offers</small><strong>${offers.filter(o => o.from_role !== 'pro').length}</strong></div>
+          <div class="stat"><small>Offers accepted</small><strong>${offers.length ? Math.round(accepted / offers.length * 100) + '%' : '—'}</strong></div>
+        </div>
+        <section class="panel"><h3>Negotiation by job</h3>${reportTable('offers', [
+          ['Job', r => r.j.title], ['Status', r => STATUS[r.j.status]], ['Offers', r => r.n, 'num'], ['Pros bidding', r => r.pros, 'num'], ['Counters', r => r.counters, 'num'],
+          ['Budget', r => r.j.budget, 'ksh'], ['First offer', r => r.first, 'ksh'], ['Agreed', r => r.j.price, 'ksh'], ['Agreed vs budget', r => r.gap, 'num']
+        ], rows)}</section>`;
+    }
+    else if (rep === 'shifts') {
+      const rows = shifts.slice().sort((a, b) => String(b.clock_in).localeCompare(String(a.clock_in)));
+      body = `<section class="panel"><h3>Agent shifts</h3>${reportTable('shifts', [
+        ['Agent', x => uname(x.agent_id)], ['Clock in', x => when(x.clock_in)], ['Clock out', x => x.clock_out ? when(x.clock_out) : 'On shift'], ['Hours', x => hours(x).toFixed(1), 'num']
+      ], rows, ['Total', null, null, sum(rows, hours).toFixed(1)])}</section>`;
+    }
+    else if (rep === 'users') {
+      const rows = users.slice().sort((a, b) => a.role.localeCompare(b.role) || String(a.full_name).localeCompare(String(b.full_name)));
+      body = `<section class="panel"><h3>All accounts (${rows.length})</h3>${reportTable('users', [
+        ['Name', u => u.full_name], ['Role', u => u.role], ['Email', u => u.email || '—'], ['Trade', u => u.trade || '—'],
+        ['Referral code', u => u.ref_code || '—'], ['Referred by', u => u.referred_by ? uname(u.referred_by) : '—'], ['Joined', u => u.created_at ? day(u.created_at) : '—']
+      ], rows)}</section>`;
+    }
+
+    const waiting = all.jobs.filter(j => j.status === 'open').length;
+    const top = `<div class="adm-top">
+        <form class="adm-search" data-form="adminsearch" role="search">${svgI('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')}
+          <label class="sr-only" for="adm-q">Search jobs, customers, pros</label><input id="adm-q" name="q" type="search" value="${esc(S.q)}" placeholder="Search jobs, customers, pros, M-Pesa ref…"></form>
+        <button class="bell" type="button" data-act="bell" aria-label="${waiting} jobs waiting for offers">${svgI('<path d="M6 16V11a6 6 0 0112 0v5l2 2H4z M10 20a2 2 0 004 0"/>')}${waiting ? `<b>${waiting}</b>` : ''}</button>
+        ${tools}</div>`;
+    return `
+      <div class="adm">${side}<div class="adm-main">${top}
+        ${rep === 'overview' ? '' : `<section class="dash-head"><div><span class="eyebrow">Admin console</span><h2>${esc(REPORTS.find(r => r[0] === rep)?.[1] || 'Reports')}</h2></div></section>`}
+        ${body}</div></div>`;
+  }
+
 
   /* ---------- job detail ---------- */
   async function jobView(id) {
@@ -1385,7 +1825,18 @@ const HANDYHUB_CONFIG = {
       catch (err) { toast(err.message, true); }
       return;
     }
-    if (act === 'signout') { await api.signOut(); S.user = null; S.jobId = null; S.tab = null; S.postOpen = false; S.authTab = 'in'; location.hash = 'signin'; updateNav(); renderAuth(); return; }
+    if (act === 'demo-admin') {
+      try { S.user = await api.signIn('admin@demo.ke', 'admin1234'); S.jobId = null; S.adminError = ''; location.hash = 'app'; }
+      catch (err) { toast(err.message, true); }
+      return;
+    }
+    if (act === 'report') { S.report = v; renderApp(); window.scrollTo(0, 0); return; }
+    if (act === 'pw-toggle') { const i = document.getElementById('ad-pass'); const show = i.type === 'password'; i.type = show ? 'text' : 'password'; el.textContent = show ? 'Hide' : 'Show'; el.setAttribute('aria-pressed', show); el.setAttribute('aria-label', show ? 'Hide password' : 'Show password'); return; }
+    if (act === 'day') { S.day = v; renderApp(); return; }
+    if (act === 'bell') { S.report = 'jobs'; S.jobStatus = 'open'; S.q = ''; renderApp(); return; }
+    if (act === 'clear-q') { S.q = ''; renderApp(); return; }
+    if (act === 'csv') { copyReport(); return; }
+    if (act === 'signout') { await api.signOut(); S.user = null; S.jobId = null; S.tab = null; S.postOpen = false; S.authTab = 'in'; const wasAdmin = el.dataset.v === 'admin'; S.report = 'overview'; if (wasAdmin) { location.hash = 'admin'; return; } location.hash = 'signin'; updateNav(); renderAuth(); return; }
     if (act === 'home') { S.jobId = null; renderApp(); window.scrollTo(0, 0); return; }
     if (act === 'open-job') { S.jobId = el.dataset.id; S.postOpen = false; renderApp(); window.scrollTo(0, 0); return; }
     if (act === 'tab') { S.tab = v; renderApp(); return; }
@@ -1411,10 +1862,19 @@ const HANDYHUB_CONFIG = {
   });
 
   appEl.addEventListener('change', e => {
+    if (e.target.dataset.filter === 'range') { S.range = e.target.value; renderApp(); return; }
+    if (e.target.dataset.filter === 'status') { S.jobStatus = e.target.value; renderApp(); return; }
     if (e.target.name === 'role' && e.target.type === 'radio') {
       S.signupRole = e.target.value;
       const t = appEl.querySelector('[data-pro-only]'); if (t) t.hidden = S.signupRole !== 'pro';
     }
+  });
+
+  appEl.addEventListener('reset', e => {
+    const f = e.target.closest('[data-form="post"]'); if (!f) return;
+    const out = f.querySelector('[data-preview-out="budget"]');
+    if (out) out.innerHTML = 'Enter a budget to preview the service fee.';
+    setTimeout(() => { const t = f.querySelector('#pj-title'); if (t) t.focus(); }, 0);
   });
 
   appEl.addEventListener('input', e => {
@@ -1434,6 +1894,17 @@ const HANDYHUB_CONFIG = {
       btn.disabled = true;
       try { S.user = await api.signIn(val('email'), f.elements.password.value); S.authError = ''; S.jobId = null; goApp(); }
       catch (err) { S.authError = err.message; renderAuth(); }
+      return;
+    }
+    if (kind === 'adminsearch') { S.q = val('q'); S.report = 'jobs'; S.jobStatus = 'all'; renderApp(); return; }
+    if (kind === 'adminsignin') {
+      if (!val('email') || !val('password')) { S.adminError = 'Enter your staff email and password.'; return renderAdminLogin(); }
+      btn.disabled = true;
+      try {
+        const u = await api.signIn(val('email'), f.elements.password.value);
+        if (!u || u.role !== 'admin') { await api.signOut(); S.user = null; S.adminError = 'This account does not have admin access.'; return renderAdminLogin(); }
+        S.user = u; S.adminError = ''; S.jobId = null; S.report = 'overview'; location.hash = 'app';
+      } catch (err) { S.adminError = err.message; renderAdminLogin(); }
       return;
     }
     if (kind === 'signup') {
@@ -1478,5 +1949,3 @@ const HANDYHUB_CONFIG = {
 </script>
 </body>
 </html>
-
-</body></html>
