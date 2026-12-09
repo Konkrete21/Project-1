@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,7 +8,7 @@
 <title>HandyHub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,900&family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <style>
 /* Layout: work-order paper. Job-ticket cards, stamped status chips, a live itemized receipt as the hero. */
 :root{
@@ -446,6 +446,110 @@ tfoot td{font-weight:700;background:var(--paper)}
 .admin-login .badge{display:inline-flex;gap:6px;align-items:center;font:700 .7rem var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--hivis-ink);background:var(--hivis);padding:6px 10px;border-radius:999px;justify-self:start}
 @media (max-width:880px){.adm{grid-template-columns:1fr}.adm-side{position:static;grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto}.adm-side h4{display:none}.bars .b{grid-template-columns:100px minmax(0,1fr) 90px}}
 </style>
+<style>
+/* ===== Editorial brutalism override (preview) ===== */
+:root,:root[data-theme]{
+  --paper:#F3F0E8; --sheet:#FFFDF8; --ink:#0B0B0B; --muted:#4A4943; --line:#BDB7A8;
+  --brand:#0B0B0B; --brand-ink:#F3F0E8; --hivis:#FFD23F; --hivis-ink:#0B0B0B; --soft:#ECE6D6;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:0; --ok:#1E7A45; --warn:#9A5B00; --bad:#C0221A; --info:#1F4FB0; --shade:rgba(11,11,11,.05); color-scheme:light}
+#landing{--line:#0B0B0B}
+#landing *,#app *{border-radius:0!important}
+#app .dot,#app .av,#app .oj-badge,#app .bell,#app .bell b,#app .dstrip i{border-radius:50%!important}
+.nav-links a.btn,.nav-links a.btn:hover{color:var(--paper)}
+body{font-family:var(--body)}
+
+/* type */
+h1,h2{font-family:var(--display);text-transform:none;font-weight:900;letter-spacing:-.025em;line-height:.9}
+h1{font-size:clamp(3.2rem,9vw,7rem)}
+h2{font-size:clamp(2.4rem,5.6vw,4.2rem)}
+h3{font-family:var(--body);font-weight:800;text-transform:uppercase;letter-spacing:.01em;font-size:1.25rem}
+.mark{background:var(--hivis);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.eyebrow{color:var(--ink);font-weight:700;letter-spacing:.16em;display:inline-flex;gap:10px;align-items:center}
+.eyebrow::before{content:"";width:28px;height:3px;background:var(--ink)}
+.lede{color:var(--ink);opacity:.82}
+
+/* structure: hard rules + numbered sections */
+.nav{background:var(--paper);backdrop-filter:none;border-bottom:3px solid var(--ink)}
+#top{counter-reset:sec}
+#landing section{border-top:3px solid var(--ink)}
+#landing .hero{border-top:0}
+#landing .sec-head{counter-increment:sec;position:relative;padding-top:8px}
+#landing .sec-head::before{content:counter(sec,decimal-leading-zero) " /";font:700 .85rem var(--mono);letter-spacing:.1em}
+.band{background:var(--sheet)}
+
+/* buttons */
+.btn{border:2.5px solid var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:4px 4px 0 var(--ink)}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-ghost{background:var(--sheet)}
+.btn-hivis{background:var(--hivis);color:var(--ink)}
+.btn-quiet{border-color:var(--ink)}
+.btn-danger{border-color:var(--bad)}
+.agent .btn-ghost,.cta .btn-ghost{background:transparent}
+
+/* hero receipt */
+.ticket{border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink)}
+.ticket-head,.ticket-foot{border-color:var(--ink)}
+.stamp{font-family:var(--mono);font-weight:700;font-size:.8rem;border:2.5px solid var(--ink);transform:rotate(-3deg)}
+.lines .total{border-top:3px double var(--ink)}
+select,input[type=number]{border:2px solid var(--ink);background:var(--sheet)}
+.trust span::before{content:"■ ";color:var(--ink)}
+
+/* ribbon */
+.ribbon{background:var(--hivis);color:var(--ink);border-block:3px solid var(--ink)}
+.ribbon-track{font-family:var(--display);font-weight:900;text-transform:none;font-style:italic;font-size:1.9rem}
+.ribbon-track span::after{background:var(--ink);border-radius:0}
+
+/* grids & cards */
+.flow{border:3px solid var(--ink);background:var(--sheet)}
+.step{border-right:3px solid var(--ink)}
+.step strong{font-family:var(--display);text-transform:none;font-size:1.6rem}
+.step.done{background:var(--hivis)}
+@media (max-width:860px){.step{border-right:0;border-bottom:3px solid var(--ink)}}
+.tabs .tab{border:2.5px solid var(--ink);font-weight:700;text-transform:uppercase;font-size:.82rem;letter-spacing:.06em}
+.role-intro .who{font-family:var(--display);text-transform:none;font-weight:900;letter-spacing:-.02em}
+.role ul{border-top:3px solid var(--ink)}
+.role li{border-bottom:1.5px solid var(--ink)}
+.role li svg{color:var(--ink)}
+.card{border:2.5px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.card .ic{background:var(--hivis);color:var(--ink);border:2px solid var(--ink)}
+.tbl-wrap{border:2.5px solid var(--ink)}
+th{background:var(--ink);color:var(--paper)}
+.bar{border:2.5px solid var(--ink);height:60px}
+.bar .w{background:var(--ink);color:var(--paper)}.bar .h{background:var(--muted);color:var(--paper)}
+.legend i{border:1.5px solid var(--ink)}
+.thread{border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.msg.in{border:1.5px solid var(--ink)}
+.msg.offer{border:2px dashed var(--ink)}
+.agent{border-top:0!important}
+.phone{border:4px solid var(--paper);box-shadow:10px 10px 0 var(--hivis)}
+.kpi{border:1.5px solid var(--ink)}
+.faq{border-top:3px solid var(--ink)}
+details{border-bottom:1.5px solid var(--ink)}
+summary{font-family:var(--display);font-size:1.4rem;font-weight:700}
+summary::after{color:var(--ink)}
+.cta{background:var(--hivis);color:var(--ink);border:3px solid var(--ink);box-shadow:12px 12px 0 var(--ink)}
+.cta .btn-hivis{background:var(--ink);color:var(--hivis)}
+.code-box span{background:var(--sheet);border:2px solid var(--ink)}
+footer{border-top:3px solid var(--ink)}
+
+/* signed-in app & admin: lighter touch */
+.app-bar{border-bottom:3px solid var(--ink)}
+.panel,.stat,.adm-side,.adm-top{border:1.5px solid var(--ink)}
+.job-row{border:1.5px solid var(--ink)}
+.job-row:hover{border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.form input:not([type=radio]):not([type=checkbox]),.form textarea,.form select{border:1.5px solid var(--ink);background:var(--sheet)}
+.seg span{border:1.5px solid var(--ink)}
+.seg input:checked + span{background:var(--hivis)}
+.role-chip{background:var(--hivis);color:var(--ink);border:1.5px solid var(--ink)}
+.dash-head h2,.job-head h2{font-size:clamp(2.2rem,5vw,3.2rem)}
+.alog-copy h2{text-transform:none}
+.alog-card .badge{border:1.5px solid var(--ink)}
+.tile,.oj{border:1.5px solid var(--ink)}
+.toast{border:2px solid var(--hivis)}
+</style>
 </head>
 <body>
 
@@ -825,8 +929,8 @@ tfoot td{font-weight:700;background:var(--paper)}
    kept only in this browser.
    ============================================================ */
 const HANDYHUB_CONFIG = {
-  supabaseUrl: 'https://qyjfwznovcmtbsswmofs.supabase.co/',
-  supabaseAnonKey: 'sb_publishable_Z5YmhzGMMd-3NC1TdxoXJw_sLDgax8B'
+  supabaseUrl: 'https://qyjfwznovcmtbsswmofs.supabase.co',
+  supabaseAnonKey: 'sb_publishable_DFXRECF9ZDy0c5yqSPUu6Q_C8NUufbM'
 };
 
 (function () {
