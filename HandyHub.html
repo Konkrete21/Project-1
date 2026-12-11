@@ -457,22 +457,22 @@ tfoot td{font-weight:700;background:var(--paper)}
 <style>
 /* ===== Editorial brutalism override (preview) ===== */
 :root,:root[data-theme="light"]{
-  --paper:#F3F0E8; --sheet:#FFFDF8; --ink:#0B0B0B; --muted:#4A4943; --line:#BDB7A8;
-  --brand:#0B0B0B; --brand-ink:#F3F0E8; --hivis:#FFD23F; --hivis-ink:#0B0B0B; --soft:#ECE6D6;
+  --paper:#D9DFDB; --sheet:#E6EBE8; --ink:#0B0B0B; --muted:#46504B; --line:#A7B1AB;
+  --brand:#0B0B0B; --brand-ink:#E6EBE8; --hivis:#D6A24A; --hivis-ink:#0B0B0B; --soft:#CCD5D0;
   --display:"Fraunces",Georgia,"Times New Roman",serif;
   --body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:0; --ok:#1E7A45; --warn:#9A5B00; --bad:#C0221A; --info:#1F4FB0; --shade:rgba(11,11,11,.05); color-scheme:light}
 #landing{--line:var(--ink)}
 :root[data-theme="dark"]{
   --paper:#121211; --sheet:#1B1B19; --ink:#F3F0E8; --muted:#B3AEA1; --line:#3D3C37;
-  --brand:#F3F0E8; --brand-ink:#121211; --hivis:#FFD23F; --hivis-ink:#0B0B0B; --soft:#262520;
+  --brand:#F3F0E8; --brand-ink:#121211; --hivis:#D6A24A; --hivis-ink:#0B0B0B; --soft:#262520;
   --ok:#5CCB93; --warn:#E8A94A; --bad:#F2867E; --info:#7DB3F0; --shade:rgba(255,255,255,.05); color-scheme:dark}
 /* text that sits on yellow stays black in both themes */
 .mark,.step.done,.step.done strong,.ribbon,.card .ic,.cta,.seg input:checked + span,.seg input:checked + span em,.role-chip{color:var(--hivis-ink)!important}
 .step.done p,.step.done::before{color:rgba(11,11,11,.75)!important}
 .cta{--ink:var(--hivis-ink)}
 .cta .btn-hivis{background:var(--hivis-ink);color:var(--hivis)}
-.code-box span{color:var(--hivis-ink);background:#FFFDF8}
+.code-box span{color:var(--hivis-ink);background:#E6EBE8}
 :root[data-theme="dark"] .alog-tag,:root[data-theme="dark"] .ap-tile{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.18)}
 :root[data-theme="dark"] .ap-bar{background:rgba(0,0,0,.15)}
 :root[data-theme="dark"] .ap-bar i{background:var(--brand-ink)}
@@ -484,6 +484,7 @@ tfoot td{font-weight:700;background:var(--paper)}
 .tswitch[aria-checked="true"] .tsw-track{background:var(--hivis)}
 .tswitch[aria-checked="true"] .tsw-knob{transform:translateX(20px);background:var(--hivis-ink)}
 .tsw-ic{font-size:.9rem;opacity:.45}
+.nav .btn{white-space:nowrap}
 .tswitch[aria-checked="false"] .tsw-ic:first-child,.tswitch[aria-checked="true"] .tsw-ic:last-child{opacity:1}
 @media (max-width:560px){.tsw-ic{display:none}}
 #landing *,#app *{border-radius:0!important}
@@ -493,10 +494,10 @@ body{font-family:var(--body)}
 
 /* type */
 h1,h2{font-family:var(--display);text-transform:none;font-weight:900;letter-spacing:-.025em;line-height:.9}
-h1{font-size:clamp(3.2rem,9vw,7rem)}
+h1{font-size:clamp(3.2rem,9vw,7rem);line-height:1.06}
 h2{font-size:clamp(2.4rem,5.6vw,4.2rem)}
 h3{font-family:var(--body);font-weight:800;text-transform:uppercase;letter-spacing:.01em;font-size:1.25rem}
-.mark{background:var(--hivis);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.mark{background:linear-gradient(transparent 12%,var(--hivis) 12%,var(--hivis) 97%,transparent 97%);padding:0 .1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .eyebrow{color:var(--ink);font-weight:700;letter-spacing:.16em;display:inline-flex;gap:10px;align-items:center}
 .eyebrow::before{content:"";width:28px;height:3px;background:var(--ink)}
 .lede{color:var(--ink);opacity:.82}
@@ -977,8 +978,8 @@ footer{border-top:3px solid var(--ink)}
    kept only in this browser.
    ============================================================ */
 const HANDYHUB_CONFIG = {
-  supabaseUrl: 'https://qyjfwznovcmtbsswmofs.supabase.co/',
-  supabaseAnonKey: 'sb_publishable_Z5YmhzGMMd-3NC1TdxoXJw_sLDgax8B'
+  supabaseUrl: 'https://mcwpvmmjovqzopvwqhmp.supabase.co',
+  supabaseAnonKey: 'sb_publishable_upHnTl9ua0xcQsxgwfN71g_z7MiCCYZ'
 };
 
 (function () {
